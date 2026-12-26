@@ -16,7 +16,7 @@ Plugin & kumpulan skill AI lintas platform (**Antigravity, Claude, Codex, dan Ch
 
 ### 1. Google Antigravity
 Cukup kirimkan tautan repositori GitHub ini di chat Antigravity:
-> *"Instal skill ini: https://github.com/<username>/<nama-repo>"*
+> *"Instal skill ini: https://github.com/meongmeong1/lamdepilar-skill"*
 
 Atau salin langsung ke `~/.gemini/config/plugins/lamdepilar/`.
 
@@ -27,7 +27,7 @@ Atau salin langsung ke `~/.gemini/config/plugins/lamdepilar/`.
   3. Buka *Customize > Plugins > Add > Upload plugin* dan pilih file `.zip` tersebut.
 - **Claude Code:**
   ```bash
-  git clone https://github.com/<username>/<nama-repo>.git ~/.claude/plugins/lamdepilar
+  git clone https://github.com/meongmeong1/lamdepilar-skill.git ~/.claude/plugins/lamdepilar
   ```
 
 ### 3. OpenAI ChatGPT (Custom GPT / Projects)

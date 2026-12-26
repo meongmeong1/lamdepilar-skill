@@ -7,6 +7,7 @@
     "name": "User Local Plugin"
   },
   "homepage": "https://lamdepilar.or.id/prosedur-dan-instrumen/",
+  "repository": "https://github.com/meongmeong1/lamdepilar-skill",
   "suggestedPrompts": [
     "Audit kesiapan akreditasi prodi saya: cek silang LED, LKPS, dan Suplemen terhadap syarat Unggul LAMDEPILAR.",
     "Periksa dan kritisi draf LED Bab 3 (Kriteria D-E-P-I-L-A-R) serta Bab 4 Analisis Spesifik saya.",
