@@ -54,13 +54,19 @@ python3 scripts/cek_led.py LED.docx
 # Audit Suplemen Unggul Word
 python3 scripts/cek_suplemen.py Suplemen.docx
 
-# Pengecekan silang 3-arah + simulasi skor Buku 4
-python3 scripts/cek_silang.py --led LED.docx --lkps LKPS.xlsx --suplemen Suplemen.docx --jenjang S1 --bidang arsitektur
+# Audit seluruh tautan bukti (deteksi placeholder & cek HTTP / akses Drive)
+python3 scripts/cek_tautan.py LED.docx LKPS.xlsx Suplemen.docx --cek-http
+
+# Pengecekan silang 3-arah + simulasi skor Buku 4 + ekspor laporan Word siap RTM
+python3 scripts/cek_silang.py --led LED.docx --lkps LKPS.xlsx --suplemen Suplemen.docx \
+  --skor contoh/skor-contoh.json --jenjang S1 --bidang arsitektur --keluar-json audit.json
+python3 scripts/ekspor_laporan_audit.py audit.json --prodi "Sarjana Arsitektur" --keluar Laporan-Audit-LAMDEPILAR.docx
 ```
 
 ## Referensi Resmi yang Dirangkum (`references/`)
 - `kriteria-dan-bobot.md` — 7 Kriteria, 30 Elemen, Bobot 6 Jenjang, Dimensi Penilaian, & Pemetaan Kode LED ↔ LKPS ↔ Buku 4
 - `syarat-unggul-dan-status.md` — Skala 0–4, Tabel 5 & 6 Syarat Perlu/Kunci Unggul (3 & 5 Tahun), dan Tabel 7 Status Akreditasi
+- `rubrik-elemen.md` — Rincian 4 aspek penilaian & aturan skor 0–4 untuk seluruh 30 elemen dari Lampiran 1 Buku 4
 - `panduan-led-dan-lkps.md` — Struktur Bab 1–5 LED, batas kata, inventaris 21 sheet / 33 tabel LKPS 1.0, dan titik kritis konsistensi silang
 - `panduan-suplemen.md` — Buku 3: 5 komponen Suplemen, tambahan per jenjang, 7 komponen *Assessment Plan*, 8 kriteria Portofolio AL, & Norma DEPILAR
 - `prosedur-akreditasi.md` — Buku 5: 4 tahapan DAISY (Kesiapan → AK → AL → Penetapan), 2 Validator, periode Maret/Juni/September, & banding 14 hari

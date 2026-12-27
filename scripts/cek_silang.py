@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
-"""Pengecekan silang LED (.docx) vs LKPS (.xlsx) + integrasi hasil.json (perangkat-obe) + simulasi skor Buku 4."""
+"""Pengecekan silang 3-arah v2: LED (.docx) <-> LKPS (.xlsx) <-> Suplemen (.docx)
++ validasi angka lintas dokumen + integrasi hasil.json OBE + cek tautan + simulasi skor Buku 4.
+"""
 import argparse
 import json
 import os
+import re
 import sys
+import docx
+import openpyxl
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cek_led
 import cek_lkps
 import cek_suplemen
+import cek_tautan
 
 # Bobot resmi Buku 4 Tabel 3 (30 elemen, jumlah = 100 per jenjang)
 BOBOT = {
@@ -71,24 +77,75 @@ BOBOT = {
 KEY_TABLES = ["D.1", "E.1.1", "E.2.1", "E.3.1", "E.4.1", "E.4.2", "P.1.1", "L.1.1", "L.4.1", "A.1", "A.5.1", "R.3.1", "R.6.1"]
 
 
+def read_docx_text(path):
+    doc = docx.Document(path)
+    parts = [p.text for p in doc.paragraphs if p.text.strip()]
+    for tbl in doc.tables:
+        for row in tbl.rows:
+            parts.append(" ".join(c.text.strip() for c in row.cells))
+    return "\n".join(parts)
+
+
+def check_lkps_internal_cross(lkps_path):
+    """Pengecekan silang angka internal antar-sheet LKPS (E.1.1 vs L.4, dan A.5.3 neraca)."""
+    notes = []
+    wb = openpyxl.load_workbook(lkps_path, data_only=True)
+    present = {s.strip(): s for s in wb.sheetnames}
+
+    # Cek total lulusan TS-2..TS di E.1.1 vs L.4.1
+    lulus_e1 = 0
+    if "E.1" in present:
+        ws = wb[present["E.1"]]
+        for r in range(8, 13):
+            lbl = str(ws.cell(r, 2).value or "").strip()
+            if lbl in ("TS-2", "TS-1", "TS"):
+                v = cek_lkps.to_num(ws.cell(r, 11).value)
+                if v is not None:
+                    lulus_e1 += v
+    if "L.4" in present:
+        ws = wb[present["L.4"]]
+        lulus_l4 = 0
+        for r in range(8, 11):
+            v = cek_lkps.to_num(ws.cell(r, 3).value)
+            if v is not None:
+                lulus_l4 += v
+        if lulus_l4 > 0 and abs(lulus_e1 - lulus_l4) > 0:
+            notes.append(
+                f"Kontradiksi internal LKPS: total lulusan TS-2..TS di Tabel E.1.1 ({int(lulus_e1)}) "
+                f"berbeda dengan Tabel L.4.1 ({int(lulus_l4)})."
+            )
+
+    # Cek neraca A.5.3 (surplus/defisit)
+    if "A.5.3" in present:
+        ws = wb[present["A.5.3"]]
+        selisih_ps = cek_lkps.to_num(ws.cell(11, 11).value)  # Rata-rata PS Realisasi Pemasukan - Pembiayaan
+        if selisih_ps is not None and selisih_ps < 0:
+            notes.append(f"Neraca Keuangan A.5.3 (PS): rata-rata pemasukan dikurangi pembiayaan negatif ({selisih_ps:.2f} juta IDR); jelaskan mitigasi risiko di LED A.4.")
+
+    return notes
+
+
 def simulate_score(skor_map, jenjang="S1"):
     bobot = BOBOT[jenjang]
     total = 0.0
     memenuhi = 0
     pelampauan_kriteria = set()
     kriteria_memenuhi = set()
+    rincian = []
 
     for kode, w in bobot.items():
         s = skor_map.get(kode, 0)
         if s not in (0, 1, 2, 3, 4):
             raise ValueError(f"Skor elemen {kode} harus bilangan bulat 0..4, ditemukan: {s}")
-        total += s * w
+        contrib = s * w
+        total += contrib
         k = kode.split(".")[0]
         if s >= 2:
             memenuhi += 1
             kriteria_memenuhi.add(k)
         if s == 4:
             pelampauan_kriteria.add(k)
+        rincian.append({"elemen": kode, "bobot": w, "skor": s, "nilai": contrib})
 
     pct_memenuhi = 100.0 * memenuhi / len(bobot)
     if total <= 200 or len(kriteria_memenuhi) < 7 or pct_memenuhi < 80.0:
@@ -96,9 +153,9 @@ def simulate_score(skor_map, jenjang="S1"):
     elif total <= 280 or len(pelampauan_kriteria) < 4:
         status = "Terakreditasi (5 Tahun)"
     elif total <= 320 or len(pelampauan_kriteria) < 6:
-        status = "Kandidat Terakreditasi Unggul (3 Tahun) — cek Syarat Perlu Tabel 5"
+        status = "Kandidat Terakreditasi Unggul (3 Tahun) — verifikasi Syarat Perlu Tabel 5"
     else:
-        status = "Kandidat Terakreditasi Unggul (5 Tahun) — cek Syarat Kunci Tabel 6"
+        status = "Kandidat Terakreditasi Unggul (5 Tahun) — verifikasi Syarat Kunci Tabel 6"
 
     return {
         "jenjang": jenjang,
@@ -107,41 +164,45 @@ def simulate_score(skor_map, jenjang="S1"):
         "elemen_memenuhi_persen": round(pct_memenuhi, 1),
         "kriteria_pelampauan": sorted(pelampauan_kriteria),
         "estimasi_status": status,
+        "rincian": rincian,
     }
 
 
-def main():
-    ap = argparse.ArgumentParser(description="Pengecekan silang LED, LKPS, OBE hasil.json, dan simulasi skor Buku 4")
-    ap.add_argument("--led", help="Path berkas LED (.docx)")
-    ap.add_argument("--lkps", help="Path berkas LKPS (.xlsx)")
-    ap.add_argument("--suplemen", help="Path berkas Suplemen Unggul (.docx)")
-    ap.add_argument("--bidang", default="arsitektur", choices=["arsitektur", "desain", "perencanaan", "lingkungan"])
-    ap.add_argument("--jenjang", default="S1", choices=list(BOBOT.keys()))
-    ap.add_argument("--obe-hasil", nargs="*", default=[], help="Berkas hasil.json dari perangkat-obe (evaluasi-cpl)")
-    ap.add_argument("--skor", help="Berkas JSON peta skor {kode_elemen: 0..4} untuk simulasi NA Buku 4")
-    args = ap.parse_args()
+def run_cross_audit(led=None, lkps=None, suplemen=None, bidang="arsitektur", jenjang="S1", obe_hasil=None, skor_path=None, cek_http=False):
+    out = {"jenjang": jenjang, "bidang": bidang, "silang": []}
+    if led:
+        out["led"] = cek_led.analyze_led(led)
+    if lkps:
+        out["lkps"] = cek_lkps.analyze_lkps(lkps, bidang=bidang)
+        out["silang"].extend(check_lkps_internal_cross(lkps))
+    if suplemen:
+        out["suplemen"] = cek_suplemen.analyze_suplemen(suplemen)
 
-    out = {"silang": []}
-    if args.led:
-        out["led"] = cek_led.analyze_led(args.led)
-    if args.lkps:
-        out["lkps"] = cek_lkps.analyze_lkps(args.lkps, bidang=args.bidang)
-    if args.suplemen:
-        out["suplemen"] = cek_suplemen.analyze_suplemen(args.suplemen)
-
-    # Pengecekan silang LED <-> LKPS
-    if args.led and args.lkps:
+    # Pengecekan silang LED <-> LKPS (rujukan tabel + angka kunci)
+    if led and lkps:
         refs = set(out["led"]["ringkasan"]["rujukan_kode_tabel"])
         missing_refs = [t for t in KEY_TABLES if t not in refs]
         if missing_refs:
             out["silang"].append(f"Tabel kunci LKPS belum dikutip eksplisit di narasi LED: {', '.join(missing_refs)}")
-        else:
-            out["silang"].append("Seluruh tabel kunci LKPS telah dirujuk di dalam narasi LED.")
+        led_txt = read_docx_text(led)
+        ind = out["lkps"]["ringkasan"]["indikator"]
+        for key, label in [
+            ("jumlah_dtps", "Jumlah DTPS (Tabel P.1.1)"),
+            ("mahasiswa_aktif_total", "Total mahasiswa aktif (Tabel E.1.1)"),
+        ]:
+            val = ind.get(key)
+            if val and not re.search(rf"\b{val}\b", led_txt):
+                out["silang"].append(f"Angka kunci LKPS {label} = {val} tidak terdeteksi secara eksplisit di teks LED.")
+
+    # Pengecekan tautan lintas dokumen
+    doc_files = [p for p in (led, lkps, suplemen) if p]
+    if doc_files:
+        out["tautan"] = cek_tautan.analyze_links(doc_files, cek_http=cek_http)
 
     # Integrasi hasil.json dari perangkat-obe
-    if args.obe_hasil:
+    if obe_hasil:
         cpl_rekap = {}
-        for p in args.obe_hasil:
+        for p in obe_hasil:
             with open(p, encoding="utf-8") as f:
                 d = json.load(f)
             for item in d.get("cpl", []):
@@ -149,12 +210,44 @@ def main():
                 cpl_rekap.setdefault(kode, []).append(item.get("rata", 0))
         out["obe_cpl"] = {k: round(sum(v) / len(v), 2) for k, v in sorted(cpl_rekap.items())}
 
-    if args.skor:
-        with open(args.skor, encoding="utf-8") as f:
+    if skor_path:
+        with open(skor_path, encoding="utf-8") as f:
             skor_map = json.load(f)
-        out["simulasi_buku4"] = simulate_score(skor_map, jenjang=args.jenjang)
+        out["simulasi_buku4"] = simulate_score(skor_map, jenjang=jenjang)
 
-    print(json.dumps(out, ensure_ascii=False, indent=2))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Pengecekan silang 3-arah LED, LKPS, Suplemen, OBE hasil.json, tautan, & simulasi Buku 4")
+    ap.add_argument("--led", help="Path berkas LED (.docx)")
+    ap.add_argument("--lkps", help="Path berkas LKPS (.xlsx)")
+    ap.add_argument("--suplemen", help="Path berkas Suplemen Unggul (.docx)")
+    ap.add_argument("--bidang", default="arsitektur", choices=["arsitektur", "desain", "perencanaan", "lingkungan"])
+    ap.add_argument("--jenjang", default="S1", choices=list(BOBOT.keys()))
+    ap.add_argument("--obe-hasil", nargs="*", default=[], help="Berkas hasil.json dari perangkat-obe (evaluasi-cpl)")
+    ap.add_argument("--skor", help="Berkas JSON peta skor {kode_elemen: 0..4} untuk simulasi NA Buku 4")
+    ap.add_argument("--cek-http", action="store_true", help="Uji akses HTTP langsung ke seluruh URL bukti")
+    ap.add_argument("--keluar-json", help="Simpan hasil audit JSON ke berkas")
+    args = ap.parse_args()
+
+    out = run_cross_audit(
+        led=args.led,
+        lkps=args.lkps,
+        suplemen=args.suplemen,
+        bidang=args.bidang,
+        jenjang=args.jenjang,
+        obe_hasil=args.obe_hasil,
+        skor_path=args.skor,
+        cek_http=args.cek_http,
+    )
+    txt = json.dumps(out, ensure_ascii=False, indent=2)
+    if args.keluar_json:
+        with open(args.keluar_json, "w", encoding="utf-8") as f:
+            f.write(txt)
+        print("Disimpan:", args.keluar_json)
+    else:
+        print(txt)
 
 
 if __name__ == "__main__":

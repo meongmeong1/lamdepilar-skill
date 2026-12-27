@@ -9,7 +9,7 @@ description: >-
 
 # LAMDEPILAR — Audit Kesiapan, Cek Silang & Kritik Asesor
 
-Baca `../../references/kriteria-dan-bobot.md`, `../../references/syarat-unggul-dan-status.md`, dan `../../references/prosedur-akreditasi.md` sebelum memulai audit.
+Baca `../../references/kriteria-dan-bobot.md`, `../../references/syarat-unggul-dan-status.md`, `../../references/rubrik-elemen.md`, dan `../../references/prosedur-akreditasi.md` sebelum memulai audit.
 
 ## 1. Jalankan Pengecekan Silang Otomatis
 Jika berkas LED (`.docx`), LKPS (`.xlsx`), Suplemen (`.docx`), atau `hasil.json` (dari `evaluasi-cpl`) tersedia, jalankan (ganti `<PLUGIN_DIR>` dengan direktori induk plugin ini, dua tingkat di atas `SKILL.md` ini, atau `${CLAUDE_SKILL_DIR}/../..` di Claude):
@@ -19,8 +19,13 @@ python3 "<PLUGIN_DIR>/scripts/cek_silang.py" \
   --lkps "<path_lkps.xlsx>" \
   --suplemen "<path_suplemen.docx>" \
   --jenjang <S1|S2|S3|Vokasi|MTr_DTr|Profesi> \
-  --bidang <arsitektur|desain|perencanaan|lingkungan>
+  --bidang <arsitektur|desain|perencanaan|lingkungan> \
+  --cek-http --keluar-json audit.json
+
+# Opsional: ekspor laporan Word siap Rapat Tinjauan Manajemen (RTM)
+python3 "<PLUGIN_DIR>/scripts/ekspor_laporan_audit.py" audit.json --prodi "<Nama Prodi>" --keluar Laporan-Audit-LAMDEPILAR.docx
 ```
+Gunakan `<PLUGIN_DIR>/scripts/cek_tautan.py "<berkas...>" --cek-http` bila hanya ingin menguji akses publik seluruh tautan bukti (Google Drive / URL).
 Tambahkan `--obe-hasil mk1/hasil.json ...` bila ada data ketercapaian CPL, dan `--skor skor.json` bila ingin menghitung simulasi Nilai Akreditasi (`NA = ∑ skor × bobot`).
 
 ## 2. Empat Lapisan Audit & Kritik Tajam
