@@ -1,24 +1,40 @@
-# Plugin Akreditasi LAMDEPILAR (IAPS DEPILAR 1.0)
+# Plugin Akreditasi LAMDEPILAR (IAPS DEPILAR 1.0) — v1.1.0
 
-Plugin & kumpulan skill AI lintas platform (**Antigravity, Claude, Codex, dan ChatGPT**) untuk menyusun, memeriksa silang, mengkritisi, dan mengaudit kesiapan dokumen akreditasi Program Studi rumpun **Desain, Perencanaan, Lingkungan, dan Arsitektur** berdasarkan **Peraturan LAMDEPILAR No. 10 Tahun 2026 (Buku 1–6)** serta templat resmi LED 1.0 dan LKPS 1.0.
+Plugin & kumpulan skill AI lintas platform (**Google Antigravity, Claude, OpenAI Codex, dan ChatGPT**) untuk menyusun, memeriksa silang, mengkritisi, dan mengaudit kesiapan dokumen akreditasi Program Studi rumpun **Desain, Perencanaan, Lingkungan, dan Arsitektur** berdasarkan **Peraturan LAMDEPILAR No. 10 Tahun 2026 (Buku 1–6)** serta templat resmi LED 1.0 dan LKPS 1.0.
+
+---
 
 ## Cakupan 4 Skill Utama
-| Skill | Fungsi |
+
+| Skill | Fokus Utama |
 | :--- | :--- |
-| **`lamdepilar-led`** | Menyusun, memperbaiki, dan mengkritisi **Laporan Evaluasi Diri (LED)** Bab 1–5 (7 kriteria D-E-P-I-L-A-R, batas kata 500/1000/2500, alur analitis PPEPP, gaya APA). |
+| **`lamdepilar-led`** | Menyusun, memperbaiki, dan mengkritisi **Laporan Evaluasi Diri (LED)** Bab 1–5 (7 kriteria **D-E-P-I-L-A-R**, batas kata 500/1000/2500, alur analitis PPEPP, dan sitasi APA). |
 | **`lamdepilar-lkps`** | Memvalidasi **LKPS Excel (`.xlsx`)**: galat rumus, sisa placeholder templat, keseimbangan `E.1.1 = 0`, bobot CPL `E.4.2 = 100%`, rasio & jafung DTPS `P.1.1`, dan kemitraan internasional `A.1`. |
-| **`lamdepilar-suplemen`** | Menyusun & mengaudit **Suplemen Unggul (Buku 3: E.4 & E.5)**: 5 komponen wajib, 7 komponen *Assessment Plan*, 8 kriteria Portofolio AL, Norma Bersama (`NB1`/`NB2`), Norma Bidang Keilmuan, serta deteksi tautan Drive tanpa hyperlink & sisa draf. |
-| **`lamdepilar-audit`** | Audit kesiapan menyeluruh, **cek silang 3-arah (LED ↔ LKPS ↔ Suplemen)** + integrasi `hasil.json` (Perangkat OBE), simulasi skor Buku 4 (30 elemen, 6 jenjang), kritik bergaya asesor, dan rencana perbaikan prioritas. |
+| **`lamdepilar-suplemen`** | Menyusun & mengaudit **Suplemen Unggul (Buku 3: E.4 & E.5)**: 5 komponen wajib, 7 komponen *Assessment Plan*, 8 kriteria Portofolio AL, Norma Bersama (`NB1`/`NB2`), Norma Bidang Keilmuan, cek total 100% Matriks CPL, serta deteksi tautan Drive tanpa hyperlink & sisa draf. |
+| **`lamdepilar-audit`** | Audit kesiapan menyeluruh, **cek silang 3-arah (LED ↔ LKPS ↔ Suplemen)** + angka internal LKPS + verifikasi tautan bukti + integrasi `hasil.json` (*Perangkat OBE*), simulasi skor 30 elemen Buku 4 (6 jenjang), kritik tajam bergaya asesor, dan ekspor laporan Word siap RTM. |
+
+---
+
+## 6 Skrip Audit Otomatis (`scripts/`)
+
+| Skrip | Fungsi |
+| :--- | :--- |
+| `scripts/cek_led.py` | Memeriksa 37 bagian wajib LED (`.docx`), batas kata, sisa *Lorem ipsum* / petunjuk templat, dan indikator analitis PPEPP. |
+| `scripts/cek_lkps.py` | Memeriksa 21 sheet LKPS (`.xlsx`), galat rumus Excel, sisa contoh templat, keseimbangan mahasiswa `E.1.1`, bobot CPL `E.4.2`, dan ambang Syarat Kunci Unggul `P.1` & `A.1`. |
+| `scripts/cek_suplemen.py` | Memeriksa Suplemen Unggul (`.docx`), sisa draf/lembar kerja internal, sintaks Markdown mentah, tautan tanpa hyperlink, regulasi 39/2025 vs 53/2023, dan total 100% Matriks CPL. |
+| `scripts/cek_tautan.py` | Mengekstrak seluruh URL/hyperlink dari `.docx` & `.xlsx`, menangkap placeholder tanpa link, dan (dengan `--cek-http`) menguji akses publik (`OK`, `PERLU_IZIN_AKSES` / Drive *private*, `MATI_404`). |
+| `scripts/cek_silang.py` | Pengecekan silang 3-arah **LED ↔ LKPS ↔ Suplemen** (rujukan tabel, angka DTPS/mahasiswa aktif, lulusan `E.1.1` vs `L.4.1`, neraca `A.5.3`), integrasi `hasil.json` OBE, dan simulasi skor Buku 4 (`S1`, `S2`, `S3`, `Vokasi`, `MTr_DTr`, `Profesi`). |
+| `scripts/ekspor_laporan_audit.py` | Mengubah keluaran JSON `cek_silang.py` menjadi laporan **Word (`.docx`)** siap bawa ke Rapat Tinjauan Manajemen (RTM) & Task Force. |
 
 ---
 
 ## Cara Pasang Lintas Platform
 
 ### 1. Google Antigravity
-Cukup kirimkan tautan repositori GitHub ini di chat Antigravity:
+Kirimkan tautan repositori ini di chat Antigravity:
 > *"Instal skill ini: https://github.com/meongmeong1/lamdepilar-skill"*
 
-Atau salin langsung ke `~/.gemini/config/plugins/lamdepilar/`.
+Atau salin folder repositori ini ke `~/.gemini/config/plugins/lamdepilar/`.
 
 ### 2. Claude (Claude.ai / Claude Desktop / Claude Code)
 - **Claude.ai / Claude Desktop:**
@@ -41,35 +57,59 @@ Salin folder `skills/*` ke `~/.agents/skills/` atau `~/.codex/skills/`.
 
 ---
 
-## Menjalankan Skrip Audit di Komputer Lokal
+## Contoh Prompt Cepat di Chat
+- *"Audit dan kritisi draf LED ini, cek batas kata, sisa placeholder, dan kualitas analisis PPEPP-nya."*
+- *"Cek file LKPS.xlsx prodi Arsitektur S1 ini: periksa rumus, keseimbangan E.1.1, bobot CPL, dan rasio DTPS."*
+- *"Cek dokumen Suplemen ini terhadap Buku 3 LAMDEPILAR, termasuk tautan bukti dan bobot Matriks CPL."*
+- *"Lakukan audit kesiapan Unggul 5 Tahun: cek silang LED.docx, LKPS.xlsx, dan Suplemen.docx, lalu buatkan laporan Word siap RTM."*
+
+---
+
+## Menjalankan Skrip di Komputer Lokal
 Memerlukan Python 3.9+ dengan `python-docx` dan `openpyxl` (`pip install python-docx openpyxl`):
 
 ```bash
-# Audit LKPS Excel
+# Audit per dokumen
 python3 scripts/cek_lkps.py LKPS.xlsx --bidang arsitektur
-
-# Audit LED Word
 python3 scripts/cek_led.py LED.docx
-
-# Audit Suplemen Unggul Word
 python3 scripts/cek_suplemen.py Suplemen.docx
 
 # Audit seluruh tautan bukti (deteksi placeholder & cek HTTP / akses Drive)
 python3 scripts/cek_tautan.py LED.docx LKPS.xlsx Suplemen.docx --cek-http
 
-# Pengecekan silang 3-arah + simulasi skor Buku 4 + ekspor laporan Word siap RTM
+# Cek silang 3-arah + simulasi skor Buku 4 + ekspor laporan Word siap RTM
 python3 scripts/cek_silang.py --led LED.docx --lkps LKPS.xlsx --suplemen Suplemen.docx \
   --skor contoh/skor-contoh.json --jenjang S1 --bidang arsitektur --keluar-json audit.json
 python3 scripts/ekspor_laporan_audit.py audit.json --prodi "Sarjana Arsitektur" --keluar Laporan-Audit-LAMDEPILAR.docx
 ```
 
-## Referensi Resmi yang Dirangkum (`references/`)
-- `kriteria-dan-bobot.md` — 7 Kriteria, 30 Elemen, Bobot 6 Jenjang, Dimensi Penilaian, & Pemetaan Kode LED ↔ LKPS ↔ Buku 4
-- `syarat-unggul-dan-status.md` — Skala 0–4, Tabel 5 & 6 Syarat Perlu/Kunci Unggul (3 & 5 Tahun), dan Tabel 7 Status Akreditasi
-- `rubrik-elemen.md` — Rincian 4 aspek penilaian & aturan skor 0–4 untuk seluruh 30 elemen dari Lampiran 1 Buku 4
-- `panduan-led-dan-lkps.md` — Struktur Bab 1–5 LED, batas kata, inventaris 21 sheet / 33 tabel LKPS 1.0, dan titik kritis konsistensi silang
-- `panduan-suplemen.md` — Buku 3: 5 komponen Suplemen, tambahan per jenjang, 7 komponen *Assessment Plan*, 8 kriteria Portofolio AL, & Norma DEPILAR
-- `prosedur-akreditasi.md` — Buku 5: 4 tahapan DAISY (Kesiapan → AK → AL → Penetapan), 2 Validator, periode Maret/Juni/September, & banding 14 hari
+---
+
+## Struktur Repositori & Referensi Resmi (`references/`)
+```text
+.
+├── plugin.json                         # Manifest Google Antigravity
+├── .claude-plugin/plugin.json          # Manifest Claude
+├── chatgpt/CUSTOM_GPT_INSTRUCTIONS.md  # Instruksi siap tempel ChatGPT
+├── rules/AGENTS.md                     # Aturan integritas data & standar LAMDEPILAR
+├── contoh/skor-contoh.json             # Contoh peta skor 30 elemen untuk uji simulasi
+├── references/
+│   ├── kriteria-dan-bobot.md           # Buku 2 & 4: 7 kriteria, 30 elemen, bobot 6 jenjang, pemetaan LED↔LKPS
+│   ├── syarat-unggul-dan-status.md     # Buku 4: skala 0–4, Tabel 5 & 6 Syarat Perlu/Kunci Unggul, Tabel 7 Status
+│   ├── rubrik-elemen.md                # Lampiran 1 Buku 4: 4 aspek penilaian & aturan skor 0–4 per 30 elemen
+│   ├── panduan-led-dan-lkps.md         # Buku 6 & Templat 1.0: Bab 1–5 LED, batas kata, 21 sheet / 33 tabel LKPS
+│   ├── panduan-suplemen.md             # Buku 3: 5 komponen Suplemen, 7 Assessment Plan, 8 Portofolio AL, Norma DEPILAR
+│   └── prosedur-akreditasi.md          # Buku 5: 4 tahap DAISY (Kesiapan→AK→AL→Penetapan), 2 Validator, banding 14 hari
+├── scripts/                            # 6 skrip Python pemeriksa & pengekspor laporan
+└── skills/                             # 4 skill: lamdepilar-led, lamdepilar-lkps, lamdepilar-suplemen, lamdepilar-audit
+```
+
+## Integrasi dengan Perangkat OBE
+Plugin ini dapat menerima langsung luaran `hasil.json` dari plugin [Perangkat OBE](https://github.com/bsnegara/perangkat-OBE) (`evaluasi-cpl`) melalui opsi `--obe-hasil` pada `cek_silang.py` untuk menyuplai bukti pengukuran CPL pada **LED Bab 4.1**, **LKPS `E.4`**, dan **Suplemen E.4–E.5**.
+
+## Riwayat Versi
+- **v1.1.0:** Penambahan `cek_tautan.py` (cek hyperlink & HTTP/akses Google Drive), `references/rubrik-elemen.md` (rubrik 30 elemen Lampiran 1 Buku 4), `cek_silang.py` v2 (validasi angka lintas dokumen & internal LKPS), `ekspor_laporan_audit.py` (ekspor laporan Word siap RTM), dan `contoh/skor-contoh.json`.
+- **v1.0.0:** Rilis awal 4 skill (`lamdepilar-led`, `lamdepilar-lkps`, `lamdepilar-suplemen`, `lamdepilar-audit`), 5 referensi Buku 1–6, dan dukungan lintas platform Antigravity, Claude, Codex, serta ChatGPT.
 
 ## Batas Kewenangan & Lisensi
 Hasil simulasi skor dan audit merupakan *self-assessment* internal untuk persiapan akreditasi, bukan penetapan resmi LAMDEPILAR. Dirilis di bawah lisensi [MIT](LICENSE).
