@@ -1,4 +1,4 @@
-# Plugin Akreditasi LAMDEPILAR (IAPS DEPILAR 1.0) — v1.1.0
+# Plugin Akreditasi LAMDEPILAR (IAPS DEPILAR 1.0) — v1.2.0
 
 Plugin & kumpulan skill AI lintas platform (**Google Antigravity, Claude, OpenAI Codex, dan ChatGPT**) untuk menyusun, memeriksa silang, mengkritisi, dan mengaudit kesiapan dokumen akreditasi Program Studi rumpun **Desain, Perencanaan, Lingkungan, dan Arsitektur** berdasarkan **Peraturan LAMDEPILAR No. 10 Tahun 2026 (Buku 1–6)** serta templat resmi LED 1.0 dan LKPS 1.0.
 
@@ -70,7 +70,7 @@ Memerlukan Python 3.9+ dengan `python-docx` dan `openpyxl` (`pip install python-
 
 ```bash
 # Audit per dokumen
-python3 scripts/cek_lkps.py LKPS.xlsx --bidang arsitektur
+python3 scripts/cek_lkps.py LKPS.xlsx --jenjang S1 --bidang arsitektur
 python3 scripts/cek_led.py LED.docx
 python3 scripts/cek_suplemen.py Suplemen.docx
 
@@ -108,6 +108,7 @@ python3 scripts/ekspor_laporan_audit.py audit.json --prodi "Sarjana Arsitektur" 
 Plugin ini dapat menerima langsung luaran `hasil.json` dari plugin [Perangkat OBE](https://github.com/bsnegara/perangkat-OBE) (`evaluasi-cpl`) melalui opsi `--obe-hasil` pada `cek_silang.py` untuk menyuplai bukti pengukuran CPL pada **LED Bab 4.1**, **LKPS `E.4`**, dan **Suplemen E.4–E.5**.
 
 ## Riwayat Versi
+- **v1.2.0:** Audit jauh lebih detail sesuai Buku 2–6: `cek_lkps.py` kini mengecek ambang Syarat Kunci Unggul P.1 per jenjang (Diploma/S1/S2/S3/Profesi), metrik E.1.3 (keketatan, afirmasi, keberhasilan TS-4), dan waktu tunggu L.4; `cek_led.py` kini mengaudit per elemen (PPEPP & rujukan tabel LKPS pasangan per elemen + sub-topik wajib Bab 4.1/4.2); `ekspor_laporan_audit.py` diperluas menjadi 9 bab lengkap (Matriks 4 Syarat Kunci Unggul, tabel audit 37 bagian LED, tabel tautan, dan Matriks RTL Prioritas P0/P1/P2 siap RTM).
 - **v1.1.0:** Penambahan `cek_tautan.py` (cek hyperlink & HTTP/akses Google Drive), `references/rubrik-elemen.md` (rubrik 30 elemen Lampiran 1 Buku 4), `cek_silang.py` v2 (validasi angka lintas dokumen & internal LKPS), `ekspor_laporan_audit.py` (ekspor laporan Word siap RTM), dan `contoh/skor-contoh.json`.
 - **v1.0.0:** Rilis awal 4 skill (`lamdepilar-led`, `lamdepilar-lkps`, `lamdepilar-suplemen`, `lamdepilar-audit`), 5 referensi Buku 1–6, dan dukungan lintas platform Antigravity, Claude, Codex, serta ChatGPT.
 

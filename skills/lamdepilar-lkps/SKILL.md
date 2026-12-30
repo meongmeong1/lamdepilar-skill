@@ -14,7 +14,7 @@ Baca `../../references/panduan-led-dan-lkps.md` dan `../../references/syarat-ung
 ## 1. Jalankan Audit Otomatis LKPS
 Setiap kali pengguna memberikan berkas `.xlsx` LKPS, jalankan (ganti `<PLUGIN_DIR>` dengan direktori induk plugin ini, dua tingkat di atas `SKILL.md` ini, atau `${CLAUDE_SKILL_DIR}/../..` di Claude):
 ```bash
-python3 "<PLUGIN_DIR>/scripts/cek_lkps.py" "<path_lkps.xlsx>" --bidang <arsitektur|desain|perencanaan|lingkungan>
+python3 "<PLUGIN_DIR>/scripts/cek_lkps.py" "<path_lkps.xlsx>" --jenjang <S1|S2|S3|Vokasi|MTr_DTr|Profesi> --bidang <arsitektur|desain|perencanaan|lingkungan>
 ```
 
 ## 2. Daftar Pemeriksaan Wajib LKPS 1.0

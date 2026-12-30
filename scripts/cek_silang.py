@@ -173,7 +173,7 @@ def run_cross_audit(led=None, lkps=None, suplemen=None, bidang="arsitektur", jen
     if led:
         out["led"] = cek_led.analyze_led(led)
     if lkps:
-        out["lkps"] = cek_lkps.analyze_lkps(lkps, bidang=bidang)
+        out["lkps"] = cek_lkps.analyze_lkps(lkps, bidang=bidang, jenjang=jenjang)
         out["silang"].extend(check_lkps_internal_cross(lkps))
     if suplemen:
         out["suplemen"] = cek_suplemen.analyze_suplemen(suplemen)
