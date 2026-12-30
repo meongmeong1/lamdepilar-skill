@@ -56,7 +56,13 @@ def export_docx(data, out_path, prodi="Program Studi"):
             ("Kriteria dengan Pelampauan (Skor 4)", f"{len(sim['kriteria_pelampauan'])}/7: {', '.join(sim['kriteria_pelampauan']) or 'Belum ada'}"),
             ("Estimasi Status Akreditasi", sim["estimasi_status"]),
         ])
-    for bagian, label in [("led", "LED (.docx)"), ("lkps", "LKPS (.xlsx)"), ("suplemen", "Suplemen Unggul (.docx)")]:
+    for bagian, label in [
+        ("led", "LED (.docx)"),
+        ("lkps", "LKPS (.xlsx)"),
+        ("suplemen", "Suplemen Unggul (.docx)"),
+        ("bahasa_led", "Isi & Tata Bahasa LED (EYD V / APA)"),
+        ("bahasa_suplemen", "Isi & Tata Bahasa Suplemen (EYD V / APA)"),
+    ]:
         if bagian in data:
             summary_rows.append((f"Audit {label}", f"{len(data[bagian]['salah'])} SALAH (Blocker), {len(data[bagian]['perhatian'])} PERHATIAN"))
     if "tautan" in data:
@@ -85,7 +91,13 @@ def export_docx(data, out_path, prodi="Program Studi"):
 
     # 3. Temuan Kritis & Peringatan per Dokumen
     add_heading(doc, "3. Temuan Kritis (Blocker) & Peringatan per Dokumen", level=1)
-    for bagian, label in [("led", "3.1 Laporan Evaluasi Diri (LED)"), ("lkps", "3.2 Laporan Kinerja Program Studi (LKPS)"), ("suplemen", "3.3 Dokumen Suplemen Unggul (Buku 3)")]:
+    for bagian, label in [
+        ("led", "3.1 Laporan Evaluasi Diri (LED)"),
+        ("lkps", "3.2 Laporan Kinerja Program Studi (LKPS)"),
+        ("suplemen", "3.3 Dokumen Suplemen Unggul (Buku 3)"),
+        ("bahasa_led", "3.4 Audit Isi, Tata Bahasa EYD V & Sitasi APA (LED)"),
+        ("bahasa_suplemen", "3.5 Audit Isi, Tata Bahasa EYD V & Sitasi APA (Suplemen)"),
+    ]:
         if bagian not in data:
             continue
         add_heading(doc, label, level=2)

@@ -9,7 +9,7 @@ description: >-
 
 # LAMDEPILAR — Audit Kesiapan, Cek Silang & Kritik Asesor
 
-Baca `../../references/kriteria-dan-bobot.md`, `../../references/syarat-unggul-dan-status.md`, `../../references/rubrik-elemen.md`, dan `../../references/prosedur-akreditasi.md` sebelum memulai audit.
+Baca `../../references/kriteria-dan-bobot.md`, `../../references/syarat-unggul-dan-status.md`, `../../references/rubrik-elemen.md`, `../../references/prosedur-akreditasi.md`, dan `../../references/gaya-bahasa-led.md` sebelum memulai audit.
 
 ## 1. Jalankan Pengecekan Silang Otomatis
 Jika berkas LED (`.docx`), LKPS (`.xlsx`), Suplemen (`.docx`), atau `hasil.json` (dari `evaluasi-cpl`) tersedia, jalankan (ganti `<PLUGIN_DIR>` dengan direktori induk plugin ini, dua tingkat di atas `SKILL.md` ini, atau `${CLAUDE_SKILL_DIR}/../..` di Claude):

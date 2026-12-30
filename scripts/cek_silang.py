@@ -11,6 +11,7 @@ import docx
 import openpyxl
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cek_bahasa
 import cek_led
 import cek_lkps
 import cek_suplemen
@@ -172,11 +173,13 @@ def run_cross_audit(led=None, lkps=None, suplemen=None, bidang="arsitektur", jen
     out = {"jenjang": jenjang, "bidang": bidang, "silang": []}
     if led:
         out["led"] = cek_led.analyze_led(led)
+        out["bahasa_led"] = cek_bahasa.analyze_language(led)
     if lkps:
         out["lkps"] = cek_lkps.analyze_lkps(lkps, bidang=bidang, jenjang=jenjang)
         out["silang"].extend(check_lkps_internal_cross(lkps))
     if suplemen:
         out["suplemen"] = cek_suplemen.analyze_suplemen(suplemen)
+        out["bahasa_suplemen"] = cek_bahasa.analyze_language(suplemen)
 
     # Pengecekan silang LED <-> LKPS (rujukan tabel + angka kunci)
     if led and lkps:

@@ -9,12 +9,13 @@ description: >-
 
 # LAMDEPILAR — Suplemen Unggul (Buku 3: E.4 & E.5)
 
-Baca `../../references/panduan-suplemen.md` sebelum menyusun atau mengkritisi dokumen Suplemen.
+Baca `../../references/panduan-suplemen.md` dan `../../references/gaya-bahasa-led.md` sebelum menyusun atau mengkritisi dokumen Suplemen.
 
 ## 0. Jalankan Audit Otomatis Suplemen
 Jika pengguna memberikan berkas `.docx` (atau tautan Google Docs yang diekspor ke `.docx`), jalankan terlebih dahulu (ganti `<PLUGIN_DIR>` dengan direktori induk plugin ini, dua tingkat di atas `SKILL.md` ini, atau `${CLAUDE_SKILL_DIR}/../..` di Claude):
 ```bash
 python3 "<PLUGIN_DIR>/scripts/cek_suplemen.py" "<path_suplemen.docx>"
+python3 "<PLUGIN_DIR>/scripts/cek_bahasa.py" "<path_suplemen.docx>"
 ```
 Periksa juga secara manual apakah setiap jalur peminatan/pilihan pada Matriks Kontribusi CPL tepat berjumlah **100%**.
 

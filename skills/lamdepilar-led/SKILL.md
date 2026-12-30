@@ -9,14 +9,15 @@ description: >-
 
 # LAMDEPILAR — Penyusunan & Telaah LED
 
-Gunakan referensi resmi di `../../references/panduan-led-dan-lkps.md` dan `../../references/kriteria-dan-bobot.md` sebelum menyusun atau mengkritisi LED.
+Gunakan referensi resmi di `../../references/panduan-led-dan-lkps.md`, `../../references/kriteria-dan-bobot.md`, dan `../../references/gaya-bahasa-led.md` sebelum menyusun atau mengkritisi LED.
 
-## 1. Periksa Struktur & Draf Awal
+## 1. Periksa Struktur, Isi & Tata Bahasa Draf Awal
 Jika pengguna sudah memiliki berkas `.docx` LED, jalankan pemeriksaan otomatis terlebih dahulu (ganti `<PLUGIN_DIR>` dengan direktori induk plugin ini, dua tingkat di atas `SKILL.md` ini, atau `${CLAUDE_SKILL_DIR}/../..` di Claude):
 ```bash
 python3 "<PLUGIN_DIR>/scripts/cek_led.py" "<path_led.docx>"
+python3 "<PLUGIN_DIR>/scripts/cek_bahasa.py" "<path_led.docx>"
 ```
-Laporkan temuan `SALAH` (bagian kosong/hilang, sisa *Lorem ipsum*) dan `PERHATIAN` (kelebihan batas kata, sisa instruksi templat, rendahnya indikator analitis).
+Laporkan temuan `SALAH` (bagian kosong/hilang, sisa *Lorem ipsum*, sitasi APA hilang di referensi) dan `PERHATIAN` (kelebihan batas kata, elemen tanpa PPEPP/rujukan LKPS, kata tidak baku EYD V, frasa promotif/klise AI, kalimat > 38 kata).
 
 ## 2. Standar Penyusunan Narasi LED (Buku 6)
 1. **Patuhi struktur baku & batas kata:**
