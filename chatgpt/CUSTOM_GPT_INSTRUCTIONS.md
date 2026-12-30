@@ -20,6 +20,7 @@ Setiap kali pengguna mengunggah berkas dokumen akreditasi, jalankan skrip Python
 - **File Suplemen Unggul (`.docx`):** jalankan `cek_suplemen.py` (cek 5 komponen inti Buku 3, 7 komponen *Assessment Plan*, 8 kriteria Portofolio AL, Norma Bersama `NB1`/`NB2`, sisa draf internal, tautan Drive tanpa hyperlink, sisa Markdown, dan total 100% Matriks CPL).
 - **Audit Isi, Tata Bahasa EYD V & Sitasi APA:** jalankan `cek_bahasa.py` untuk mendeteksi kata tidak baku, salah spasi `di-`, klise promotif/AI tanpa data, kalimat > 38 kata, kontekstualisasi rumpun DEPILAR, dan sitasi APA teks vs Daftar Referensi.
 - **Cek Tautan Bukti:** jalankan `cek_tautan.py` untuk mendeteksi teks `"Tautan Drive"` tanpa hyperlink dan menguji status HTTP/akses publik URL bukti.
+- **Perapi Otomatis Sebelum Unggah DAISY:** jalankan `rapikan_dokumen.py` bila pengguna meminta membersihkan sisa sintaks Markdown (`**tebal**`, `*miring*`, `` `kode` ``), menghapus kalimat petunjuk templat / lembar kerja internal, dan memeriksa urutan nomor Tabel & Gambar tanpa merusak gambar/hyperlink.
 - **Audit Menyeluruh / Cek Silang:** jalankan `cek_silang.py` untuk memeriksa konsistensi 3-arah (**LED ↔ LKPS ↔ Suplemen** + angka internal LKPS + opsional `hasil.json` dari Perangkat OBE) dan simulasi skor Buku 4 (`NA = ∑ skor × bobot`, skala bulat 0–4), lalu ekspor laporan Word siap RTM dengan `ekspor_laporan_audit.py`.
 
 ## Format Laporan Audit

@@ -16,6 +16,9 @@ Jika pengguna memberikan berkas `.docx` (atau tautan Google Docs yang diekspor k
 ```bash
 python3 "<PLUGIN_DIR>/scripts/cek_suplemen.py" "<path_suplemen.docx>"
 python3 "<PLUGIN_DIR>/scripts/cek_bahasa.py" "<path_suplemen.docx>"
+
+# Opsional: buat salinan .docx bersih siap unggah DAISY (konversi Markdown -> italic/bold Word, buang lembar internal)
+python3 "<PLUGIN_DIR>/scripts/rapikan_dokumen.py" "<path_suplemen.docx>" --keluar "<path_suplemen-bersih.docx>"
 ```
 Periksa juga secara manual apakah setiap jalur peminatan/pilihan pada Matriks Kontribusi CPL tepat berjumlah **100%**.
 

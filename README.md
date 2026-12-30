@@ -1,4 +1,4 @@
-# Plugin Akreditasi LAMDEPILAR (IAPS DEPILAR 1.0) — v1.3.0
+# Plugin Akreditasi LAMDEPILAR (IAPS DEPILAR 1.0) — v1.4.0
 
 Plugin & kumpulan skill AI lintas platform (**Google Antigravity, Claude, OpenAI Codex, dan ChatGPT**) untuk menyusun, memeriksa silang, mengkritisi, dan mengaudit kesiapan dokumen akreditasi Program Studi rumpun **Desain, Perencanaan, Lingkungan, dan Arsitektur** berdasarkan **Peraturan LAMDEPILAR No. 10 Tahun 2026 (Buku 1–6)** serta templat resmi LED 1.0 dan LKPS 1.0.
 
@@ -15,7 +15,7 @@ Plugin & kumpulan skill AI lintas platform (**Google Antigravity, Claude, OpenAI
 
 ---
 
-## 7 Skrip Audit Otomatis (`scripts/`)
+## 8 Skrip Audit & Otomasi (`scripts/`)
 
 | Skrip | Fungsi |
 | :--- | :--- |
@@ -26,6 +26,7 @@ Plugin & kumpulan skill AI lintas platform (**Google Antigravity, Claude, OpenAI
 | `scripts/cek_tautan.py` | Mengekstrak seluruh URL/hyperlink dari `.docx` & `.xlsx`, menangkap placeholder tanpa link, dan (dengan `--cek-http`) menguji akses publik (`OK`, `PERLU_IZIN_AKSES` / Drive *private*, `MATI_404`). |
 | `scripts/cek_silang.py` | Pengecekan silang 3-arah **LED ↔ LKPS ↔ Suplemen** + bahasa EYD/APA + angka internal LKPS + tautan + `hasil.json` OBE + simulasi skor Buku 4 (`S1`, `S2`, `S3`, `Vokasi`, `MTr_DTr`, `Profesi`). |
 | `scripts/ekspor_laporan_audit.py` | Mengubah keluaran JSON `cek_silang.py` menjadi laporan **Word (`.docx`)** 9 bab siap bawa ke Rapat Tinjauan Manajemen (RTM) & Task Force. |
+| `scripts/rapikan_dokumen.py` | Membersihkan draf Word (`.docx`) sebelum unggah DAISY secara non-destruktif: konversi Markdown (`*miring*`, `**tebal**`, `` `kode` ``) ke format Word asli, hapus petunjuk templat & lembar kerja internal, dan cek urutan nomor Tabel/Gambar. |
 
 ---
 
@@ -83,6 +84,9 @@ python3 scripts/cek_tautan.py LED.docx LKPS.xlsx Suplemen.docx --cek-http
 python3 scripts/cek_silang.py --led LED.docx --lkps LKPS.xlsx --suplemen Suplemen.docx \
   --skor contoh/skor-contoh.json --jenjang S1 --bidang arsitektur --keluar-json audit.json
 python3 scripts/ekspor_laporan_audit.py audit.json --prodi "Sarjana Arsitektur" --keluar Laporan-Audit-LAMDEPILAR.docx
+
+# Rapikan draf Word menjadi salinan bersih siap unggah DAISY
+python3 scripts/rapikan_dokumen.py Suplemen.docx --keluar Suplemen-Siap-DAISY.docx
 ```
 
 ---
@@ -103,7 +107,7 @@ python3 scripts/ekspor_laporan_audit.py audit.json --prodi "Sarjana Arsitektur" 
 │   ├── panduan-suplemen.md             # Buku 3: 5 komponen Suplemen, 7 Assessment Plan, 8 Portofolio AL, Norma DEPILAR
 │   ├── prosedur-akreditasi.md          # Buku 5: 4 tahap DAISY (Kesiapan→AK→AL→Penetapan), 2 Validator, banding 14 hari
 │   └── gaya-bahasa-led.md              # Buku 6 & EYD V: anti-promosi, alur 4-langkah PPEPP, contoh Sebelum vs Sesudah, sitasi APA
-├── scripts/                            # 7 skrip Python pemeriksa & pengekspor laporan
+├── scripts/                            # 8 skrip Python pemeriksa, perapi Word, & pengekspor laporan
 └── skills/                             # 4 skill: lamdepilar-led, lamdepilar-lkps, lamdepilar-suplemen, lamdepilar-audit
 ```
 
@@ -111,6 +115,7 @@ python3 scripts/ekspor_laporan_audit.py audit.json --prodi "Sarjana Arsitektur" 
 Plugin ini dapat menerima langsung luaran `hasil.json` dari plugin [Perangkat OBE](https://github.com/bsnegara/perangkat-OBE) (`evaluasi-cpl`) melalui opsi `--obe-hasil` pada `cek_silang.py` untuk menyuplai bukti pengukuran CPL pada **LED Bab 4.1**, **LKPS `E.4`**, dan **Suplemen E.4–E.5**.
 
 ## Riwayat Versi
+- **v1.4.0:** Penambahan `scripts/rapikan_dokumen.py` untuk pembersihan otomatis draf Word (`.docx`) sebelum unggah DAISY (konversi Markdown mentah ke format *italic*/*bold* Word asli, pemangkasan kalimat petunjuk templat & lembar kerja internal tanpa merusak gambar/hyperlink, serta audit urutan penomoran Tabel & Gambar).
 - **v1.3.0:** Penambahan audit isi & tata bahasa (`cek_bahasa.py` + `references/gaya-bahasa-led.md`): deteksi kata tidak baku EYD V & salah spasi `di-`, frasa promotif/klise AI tanpa data, kalimat > 38 kata, kontekstualisasi rumpun DEPILAR, dan cek silang sitasi APA teks vs Daftar Referensi, terintegrasi otomatis ke `cek_silang.py` dan laporan RTM.
 - **v1.2.0:** Audit jauh lebih detail sesuai Buku 2–6: `cek_lkps.py` kini mengecek ambang Syarat Kunci Unggul P.1 per jenjang (Diploma/S1/S2/S3/Profesi), metrik E.1.3 (keketatan, afirmasi, keberhasilan TS-4), dan waktu tunggu L.4; `cek_led.py` kini mengaudit per elemen (PPEPP & rujukan tabel LKPS pasangan per elemen + sub-topik wajib Bab 4.1/4.2); `ekspor_laporan_audit.py` diperluas menjadi 9 bab lengkap (Matriks 4 Syarat Kunci Unggul, tabel audit 37 bagian LED, tabel tautan, dan Matriks RTL Prioritas P0/P1/P2 siap RTM).
 - **v1.1.0:** Penambahan `cek_tautan.py` (cek hyperlink & HTTP/akses Google Drive), `references/rubrik-elemen.md` (rubrik 30 elemen Lampiran 1 Buku 4), `cek_silang.py` v2 (validasi angka lintas dokumen & internal LKPS), `ekspor_laporan_audit.py` (ekspor laporan Word siap RTM), dan `contoh/skor-contoh.json`.

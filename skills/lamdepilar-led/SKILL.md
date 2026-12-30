@@ -16,6 +16,9 @@ Jika pengguna sudah memiliki berkas `.docx` LED, jalankan pemeriksaan otomatis t
 ```bash
 python3 "<PLUGIN_DIR>/scripts/cek_led.py" "<path_led.docx>"
 python3 "<PLUGIN_DIR>/scripts/cek_bahasa.py" "<path_led.docx>"
+
+# Opsional: buat salinan .docx bersih sebelum unggah DAISY (format Markdown -> Word, hapus sisa petunjuk templat)
+python3 "<PLUGIN_DIR>/scripts/rapikan_dokumen.py" "<path_led.docx>" --keluar "<path_led-bersih.docx>"
 ```
 Laporkan temuan `SALAH` (bagian kosong/hilang, sisa *Lorem ipsum*, sitasi APA hilang di referensi) dan `PERHATIAN` (kelebihan batas kata, elemen tanpa PPEPP/rujukan LKPS, kata tidak baku EYD V, frasa promotif/klise AI, kalimat > 38 kata).
 
