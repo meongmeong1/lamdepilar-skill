@@ -6,7 +6,9 @@ Fitur aman (non-destruktif, selalu menyimpan ke berkas baru kecuali --keluar men
    tanpa merusak gambar atau hyperlink di paragraf lainnya.
 2. Menghapus kalimat petunjuk templat LED ('Uraian diupayakan tidak lebih ...', 'Kaitkan dengan tabel-tabel...', 'Lorem ipsum...')
    tanpa menghapus isi asli bila penulis mengetik di paragraf yang sama.
-3. Menghapus baris catatan diskusi draf ('[Diskusi: ...]') dan bagian akhir 'DOKUMEN PENDAMPING INTERNAL / LEMBAR KERJA TASK FORCE'.
+3. Menghapus baris catatan diskusi draf ('[Diskusi: ...]') dan khusus blok 'DOKUMEN PENDAMPING INTERNAL / LEMBAR KERJA TASK FORCE'
+   (otomatis berhenti menghapus bila bertemu bagian resmi berikutnya seperti LAMPIRAN, BAB, REFERENSI, atau Heading utama,
+   serta menolak menimpa berkas asli tanpa --timpa).
 4. Memeriksa urutan penomoran judul Tabel & Gambar (mendeteksi nomor ganda atau lompat) dan melaporkan sisa placeholder yang wajib diisi manusia.
 """
 import argparse
@@ -44,6 +46,11 @@ MD_TOKEN_RE = re.compile(
     r"|`[^`\n]{1,100}`)"
 )
 
+INTERNAL_START_RE = re.compile(r"^(dokumen\s+pendamping\s+internal|lembar\s+kerja\s+task\s*force)\b", re.I)
+NEXT_SECTION_RE = re.compile(
+    r"^(bab\s+[ivx\d]+\b|lampiran\b|daftar\s+(pustaka|lampiran|referensi|isi|tabel|gambar)\b|referensi\b|[1-5]\.\s+\S|[DEPILAR]\.\d\b)",
+    re.I,
+)
 CAPTION_RE = re.compile(r"^(Tabel|Gambar)\s+(\d+(?:\.\d+)?)\b", re.I)
 HUMAN_TODO_RE = re.compile(r"(data\s+wajib\b|isi\s+angka\s+eksak|konfirmasi\s+ke\s+\w+|\btautan\s+drive\b)", re.I)
 
@@ -166,18 +173,24 @@ def clean_document(in_path, out_path, hapus_internal=True):
     removed_internal_blocks = 0
     md_conversions = 0
 
-    # 1. Hapus bagian akhir 'DOKUMEN PENDAMPING INTERNAL / LEMBAR KERJA TASK FORCE' bila diminta
+    # 1. Hapus blok 'DOKUMEN PENDAMPING INTERNAL / LEMBAR KERJA TASK FORCE' secara terbatas (berhenti bila bertemu Lampiran/Bab berikutnya)
     if hapus_internal:
         cut_mode = False
         for child in list(body.iterchildren()):
             if isinstance(child, CT_P):
-                t = Paragraph(child, doc).text.strip()
-                if re.match(r"^(dokumen\s+pendamping\s+internal|lembar\s+kerja\s+task\s*force)\b", t, re.I):
+                p_obj = Paragraph(child, doc)
+                t = p_obj.text.strip()
+                style_name = (p_obj.style.name if p_obj.style else "").lower()
+                if INTERNAL_START_RE.match(t):
                     cut_mode = True
                 elif re.match(r"^\[diskusi\s*:", t, re.I):
                     body.remove(child)
                     removed_paragraphs += 1
                     continue
+                elif cut_mode and t:
+                    is_major_heading = any(k in style_name for k in ("heading 1", "heading 2", "title"))
+                    if NEXT_SECTION_RE.match(t) or is_major_heading:
+                        cut_mode = False
             if cut_mode and isinstance(child, (CT_P, CT_Tbl)):
                 body.remove(child)
                 removed_internal_blocks += 1
@@ -253,7 +266,8 @@ def main():
     ap = argparse.ArgumentParser(description="Perapi otomatis dokumen Word LED/Suplemen LAMDEPILAR sebelum unggah DAISY")
     ap.add_argument("masuk", help="Path berkas .docx asal")
     ap.add_argument("--keluar", help="Path berkas .docx hasil perapian (default: <nama>-bersih.docx)")
-    ap.add_argument("--simpan-internal", action="store_true", help="Jangan hapus bagian Lembar Kerja Task Force di akhir dokumen")
+    ap.add_argument("--timpa", action="store_true", help="Izinkan menimpa berkas asal bila --keluar sama dengan berkas masuk")
+    ap.add_argument("--simpan-internal", action="store_true", help="Jangan hapus bagian Lembar Kerja Task Force")
     ap.add_argument("--json", action="store_true", help="Keluarkan laporan dalam format JSON")
     args = ap.parse_args()
 
@@ -261,6 +275,8 @@ def main():
     if not out_path:
         base, ext = os.path.splitext(args.masuk)
         out_path = f"{base}-bersih{ext or '.docx'}"
+    if os.path.abspath(out_path) == os.path.abspath(args.masuk) and not args.timpa:
+        sys.exit("Menolak menimpa berkas asli demi keamanan. Gunakan nama berkas --keluar yang berbeda (atau tambahkan --timpa).")
 
     res = clean_document(args.masuk, out_path, hapus_internal=not args.simpan_internal)
     if args.json:
