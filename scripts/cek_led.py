@@ -55,6 +55,7 @@ REQUIRED_SECTIONS = [
     ("R.6", "Luaran dan Dampak PkM", 1000),
     ("4.1", "Bidang Keilmuan", 2500),
     ("4.2", "Analisis Pengembangan Unit", 2500),
+    ("5", "Penutup", 500),
 ]
 
 # Pemetaan rujukan tabel LKPS wajib per elemen LED (sesuai Buku 6 & pemetaan kode LED <-> LKPS)
@@ -83,7 +84,7 @@ BAB4_SUBTOPICS = [
     ("4.2 — Hasil Analisis Komprehensif", r"hasil analisis komprehensif"),
 ]
 
-CODE_RE = re.compile(r"^([1-5]\.\d|[DEPILAR]\.?\d)\b\.?")
+CODE_RE = re.compile(r"^([1-5]\.\d|[DEPILAR]\.?\d|5(?=\s+Penutup))\b\.?", re.I)
 LKPS_REF_RE = re.compile(r"\b(?:Tabel\s+)?([DEPILAR]\.\d(?:\.\d)?)\b")
 ANALYTICAL_MARKERS = re.compile(
     r"\b(ppepp|akar masalah|root cause|swot|tindak lanjut|evaluasi|perbaikan berkelanjutan|pelampauan|kelemahan|kendala|hambatan|mitigasi|analisis)\b",
@@ -118,6 +119,9 @@ def analyze_led(path):
             continue
         full_text.append(txt)
         low = txt.lower()
+        if current == "5" and re.match(r"^(referensi|daftar pustaka|daftar lampiran)\b", low):
+            current = "_FOOTER"
+            sections.setdefault(current, [])
         if "lorem ipsum" in low or "duis aute irure" in low or "consectetur adipiscing" in low:
             lorem_count += 1
         if "uraian diupayakan tidak lebih" in low or "kaitkan dengan tabel-tabel sesuai pedoman" in low:

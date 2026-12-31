@@ -9,7 +9,7 @@ description: >-
 
 # LAMDEPILAR — Penyusunan & Telaah LED
 
-Gunakan referensi resmi di `../../references/panduan-led-dan-lkps.md`, `../../references/kriteria-dan-bobot.md`, dan `../../references/gaya-bahasa-led.md` sebelum menyusun atau mengkritisi LED.
+Gunakan referensi resmi di `../../references/panduan-led-dan-lkps.md`, `../../references/kriteria-dan-bobot.md`, `../../references/norma-bidang-depilar.md` (untuk Bab 4.1), dan `../../references/gaya-bahasa-led.md` sebelum menyusun atau mengkritisi LED (maupun Proposal Pembukaan Prodi Baru `PPS` dan LED Ringkas Perpanjangan `EST`).
 
 ## 1. Periksa Struktur, Isi & Tata Bahasa Draf Awal
 Bila `python-docx` atau `openpyxl` belum terpasang pada `python3` aktif, pasang lebih dulu dengan `python3 -m pip install python-docx openpyxl`.
@@ -25,7 +25,7 @@ Laporkan temuan `SALAH` (bagian kosong/hilang, sisa *Lorem ipsum*, sitasi APA hi
 
 ## 2. Standar Penyusunan Narasi LED (Buku 6)
 1. **Patuhi struktur baku & batas kata:**
-   - Bab 1 (`1.1`–`1.3`) dan Bab 2 (`2.1`–`2.3`): maksimal **500 kata** per subbagian.
+   - Bab 1 (`1.1`–`1.3`), Bab 2 (`2.1`–`2.3`), dan Bab 5 (`Penutup`): maksimal **500 kata** per subbagian.
    - Bab 3 (`D.1`–`R.6`): maksimal **1.000 kata** per elemen (Templat LED mencatat `D.1` ≤ 500 kata).
    - Bab 4 (`4.1` Bidang Keilmuan & `4.2` Analisis Pengembangan Unit): maksimal **2.500 kata**.
    - Referensi wajib bergaya **APA (author-date)** dan konsisten antara sitasi teks dan daftar pustaka.

@@ -29,7 +29,13 @@ Sumber: Buku 6 Panduan Penyusunan LED, Templat LED 1.0 (`LAMDEPILAR.Template_LED
 - **Bab 4 — Analisis Spesifik:**
   - `4.1 Bidang Keilmuan` (≤ 2500 kata): Standar Kinerja Mahasiswa Acuan, Sistem Penilaian & Evaluasi, Konsep Penyelarasan, Penilaian CPMK, Matriks Penyelarasan MK & Teknik Penilaian, CPL, Evaluasi CPL (Tujuan & Mekanisme), Matriks Relasi MK & Standar Kinerja Mahasiswa.
   - `4.2 Analisis Pengembangan Unit`: Tujuan Analisis Komprehensif, Elemen Analisis, Metode Analisis, Hasil Analisis Komprehensif, Penutup Analisis.
-- **Bab 5 — Penutup, Referensi (gaya APA author-date), dan Daftar Lampiran** (LKPS + data pendukung).
+- **Bab 5 — Penutup (≤ 500 kata, Buku 6 Bab 3.6 hal. 43), Referensi (gaya APA author-date), dan Daftar Lampiran** (LKPS + data pendukung).
+
+## 2B. Jalur Khusus Selain LED Baku (Buku 2 Tabel 3 & 5; Buku 6 Bab 4)
+1. **Pembukaan Program Studi Baru (`PPS` — Proposal Pembukaan PS Baru, Buku 6 Bab 4 hal. 44–48):**
+   - Tidak menggunakan LED biasa, melainkan **Proposal Pembukaan PS Baru**: Bab 1 Pendahuluan (Dasar Pengusulan, Tim Penyusun, Mekanisme Kerja), Bab 2 Profil Pengusul (Profil UPPS + bukti keberlanjutan, Kajian Eksternal–Internal & mitigasi risiko), Bab 3 Kurikulum (Dasar pendirian, CPL, Struktur Kurikulum + **wajib lampirkan RPS minimal 20% mata kuliah terutama MK kunci**), dan Bab 4 Kriteria DEPILAR (elemen wajib sesuai Tabel 3 Buku 2).
+2. **Perpanjangan Status Terakreditasi (`EST` — Buku 2 Bab 3.3 Tabel 5 hal. 53–55):**
+   - Berupa **LED Ringkas** (bukti rekaman penjaminan mutu yang berjalan: minimal analisis atas temuan dan upaya tindak lanjutnya, bukan data primer mentah), dikombinasikan dengan **tampilan PDDikti** (pada `E.2`–`E.5` dan `P.1`) serta **tampilan data SINTA** (pada `R.3`).
 
 ## 3. Inventaris Lengkap 21 Sheet & 33 Tabel LKPS 1.0
 - `Cover`, `Daftar Isi`

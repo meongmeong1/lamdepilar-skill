@@ -1,4 +1,4 @@
-# Plugin Akreditasi LAMDEPILAR (IAPS DEPILAR 1.0) — v1.5.0
+# Plugin Akreditasi LAMDEPILAR (IAPS DEPILAR 1.0) — v1.6.0
 
 Plugin & kumpulan skill AI lintas platform (**Google Antigravity, Claude, OpenAI Codex, dan ChatGPT**) untuk menyusun, memeriksa silang, mengkritisi, dan mengaudit kesiapan dokumen akreditasi Program Studi rumpun **Desain, Perencanaan, Lingkungan, dan Arsitektur** berdasarkan **Peraturan LAMDEPILAR No. 10 Tahun 2026 (Buku 1–6)** serta templat resmi LED 1.0 dan LKPS 1.0.
 
@@ -104,8 +104,9 @@ python3 scripts/rapikan_dokumen.py Suplemen.docx --keluar Suplemen-Siap-DAISY.do
 │   ├── syarat-unggul-dan-status.md     # Buku 4: skala 0–4, Tabel 5 & 6 Syarat Perlu/Kunci Unggul, Tabel 7 Status
 │   ├── rubrik-elemen.md                # Lampiran 1 Buku 4: 4 aspek penilaian & aturan skor 0–4 per 30 elemen
 │   ├── panduan-led-dan-lkps.md         # Buku 6 & Templat 1.0: Bab 1–5 LED, batas kata, 21 sheet / 33 tabel LKPS
-│   ├── panduan-suplemen.md             # Buku 3: 5 komponen Suplemen, 7 Assessment Plan, 8 Portofolio AL, Norma DEPILAR
-│   ├── prosedur-akreditasi.md          # Buku 5: 4 tahap DAISY (Kesiapan→AK→AL→Penetapan), 2 Validator, banding 14 hari
+│   ├── panduan-suplemen.md             # Buku 3: 5 komponen Suplemen, 7 Assessment Plan, 8 Portofolio AL, Norma Bersama
+│   ├── norma-bidang-depilar.md         # Buku 3 Bab 3.3–3.6: Norma Bidang Keilmuan lengkap 4 rumpun (Desain, PWK, Lingkungan, Arsitektur)
+│   ├── prosedur-akreditasi.md          # Buku 5 & Buku 2 Tabel 2: 4 tahap DAISY, penamaan berkas PPS/PST/EST/STU/ETU, banding 14 hari
 │   └── gaya-bahasa-led.md              # Buku 6 & EYD V: anti-promosi, alur 4-langkah PPEPP, contoh Sebelum vs Sesudah, sitasi APA
 ├── scripts/                            # 8 skrip Python pemeriksa, perapi Word, & pengekspor laporan
 └── skills/                             # 4 skill: lamdepilar-led, lamdepilar-lkps, lamdepilar-suplemen, lamdepilar-audit
@@ -115,6 +116,7 @@ python3 scripts/rapikan_dokumen.py Suplemen.docx --keluar Suplemen-Siap-DAISY.do
 Plugin ini dapat menerima langsung luaran `hasil.json` dari plugin [Perangkat OBE](https://github.com/bsnegara/perangkat-OBE) (`evaluasi-cpl`) melalui opsi `--obe-hasil` pada `cek_silang.py` untuk menyuplai bukti pengukuran CPL pada **LED Bab 4.1**, **LKPS `E.4`**, dan **Suplemen E.4–E.5**.
 
 ## Riwayat Versi
+- **v1.6.0:** Penyelarasan tuntas 100% terhadap seluruh **Peraturan LAMDEPILAR No. 10/2026 & Buku 1–6**: penambahan `references/norma-bidang-depilar.md` (Norma Bidang Keilmuan lengkap 4 rumpun Desain, Perencanaan/PWK, Lingkungan, dan Arsitektur lintas jenjang), penambahan konvensi resmi penamaan berkas DAISY (`PPS_`, `PST_`, `EST_`, `STU_`, `ETU_`), jalur Proposal Pembukaan PS Baru (`PPS` — RPS ≥ 20% MK kunci) & LED Ringkas Perpanjangan (`EST` — PDDikti & SINTA), serta batas 500 kata Bab 5 Penutup di `cek_led.py`.
 - **v1.5.0:** Penghapusan seluruh batas baris/kolom statis (seperti batas 11 baris `range(8, 19)` pada `P.1.1` & `E.4.2`, serta batas 100/150/300 baris pada `A.1`, `E.2`, `E.3`, dan pemindai rumus/tautan) menjadi **pembacaan dinamis 100% penuh (`max_row × max_column`)**, serta penghapusan pemotongan daftar temuan (`[:6]`, `[:8]`, `[:10]`, `[:12]`, `[:20]`) agar seluruh temuan di LED, LKPS, Suplemen, Bahasa, Tautan, dan Laporan Word RTM ditampilkan utuh dan rinci.
 - **v1.4.2:** Pengamanan batas penghapusan pada `rapikan_dokumen.py` (otomatis berhenti menghapus setelah blok *Lembar Kerja Task Force* begitu bertemu judul `LAMPIRAN`, `BAB`, `REFERENSI`, atau *Heading* utama berikutnya, serta proteksi anti-timpa berkas asli tanpa `--timpa`).
 - **v1.4.1:** Perbaikan kompatibilitas sintaks f-string PEP 701 pada `cek_bahasa.py` untuk **Python 3.9–3.11** (agar berjalan mulus di lingkungan Claude Code / macOS Python bawaan), penambahan pesan panduan instalasi otomatis saat `python-docx` / `openpyxl` belum terpasang, serta berkas `requirements.txt`.

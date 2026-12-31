@@ -1,7 +1,7 @@
 {
   "name": "lamdepilar",
   "displayName": "Akreditasi LAMDEPILAR (IAPS DEPILAR 1.0)",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Menyusun, memeriksa silang, mengkritisi, dan mengaudit kesiapan akreditasi Program Studi LAMDEPILAR (LED, LKPS, Suplemen Unggul, dan simulasi penilaian Buku 4 IAPS DEPILAR 1.0).",
   "author": {
     "name": "User Local Plugin"

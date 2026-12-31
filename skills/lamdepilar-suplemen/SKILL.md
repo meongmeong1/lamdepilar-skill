@@ -9,7 +9,7 @@ description: >-
 
 # LAMDEPILAR — Suplemen Unggul (Buku 3: E.4 & E.5)
 
-Baca `../../references/panduan-suplemen.md` dan `../../references/gaya-bahasa-led.md` sebelum menyusun atau mengkritisi dokumen Suplemen.
+Baca `../../references/panduan-suplemen.md`, `../../references/norma-bidang-depilar.md` (Norma Bidang Keilmuan lengkap 4 rumpun Desain, Perencanaan, Lingkungan, & Arsitektur), dan `../../references/gaya-bahasa-led.md` sebelum menyusun atau mengkritisi dokumen Suplemen.
 
 ## 0. Jalankan Audit Otomatis Suplemen
 Bila `python-docx` belum terpasang pada `python3` aktif, pasang lebih dulu dengan `python3 -m pip install python-docx openpyxl`.
