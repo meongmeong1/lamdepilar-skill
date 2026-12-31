@@ -1,4 +1,4 @@
-# Plugin Akreditasi LAMDEPILAR (IAPS DEPILAR 1.0) — v1.4.2
+# Plugin Akreditasi LAMDEPILAR (IAPS DEPILAR 1.0) — v1.5.0
 
 Plugin & kumpulan skill AI lintas platform (**Google Antigravity, Claude, OpenAI Codex, dan ChatGPT**) untuk menyusun, memeriksa silang, mengkritisi, dan mengaudit kesiapan dokumen akreditasi Program Studi rumpun **Desain, Perencanaan, Lingkungan, dan Arsitektur** berdasarkan **Peraturan LAMDEPILAR No. 10 Tahun 2026 (Buku 1–6)** serta templat resmi LED 1.0 dan LKPS 1.0.
 
@@ -115,6 +115,7 @@ python3 scripts/rapikan_dokumen.py Suplemen.docx --keluar Suplemen-Siap-DAISY.do
 Plugin ini dapat menerima langsung luaran `hasil.json` dari plugin [Perangkat OBE](https://github.com/bsnegara/perangkat-OBE) (`evaluasi-cpl`) melalui opsi `--obe-hasil` pada `cek_silang.py` untuk menyuplai bukti pengukuran CPL pada **LED Bab 4.1**, **LKPS `E.4`**, dan **Suplemen E.4–E.5**.
 
 ## Riwayat Versi
+- **v1.5.0:** Penghapusan seluruh batas baris/kolom statis (seperti batas 11 baris `range(8, 19)` pada `P.1.1` & `E.4.2`, serta batas 100/150/300 baris pada `A.1`, `E.2`, `E.3`, dan pemindai rumus/tautan) menjadi **pembacaan dinamis 100% penuh (`max_row × max_column`)**, serta penghapusan pemotongan daftar temuan (`[:6]`, `[:8]`, `[:10]`, `[:12]`, `[:20]`) agar seluruh temuan di LED, LKPS, Suplemen, Bahasa, Tautan, dan Laporan Word RTM ditampilkan utuh dan rinci.
 - **v1.4.2:** Pengamanan batas penghapusan pada `rapikan_dokumen.py` (otomatis berhenti menghapus setelah blok *Lembar Kerja Task Force* begitu bertemu judul `LAMPIRAN`, `BAB`, `REFERENSI`, atau *Heading* utama berikutnya, serta proteksi anti-timpa berkas asli tanpa `--timpa`).
 - **v1.4.1:** Perbaikan kompatibilitas sintaks f-string PEP 701 pada `cek_bahasa.py` untuk **Python 3.9–3.11** (agar berjalan mulus di lingkungan Claude Code / macOS Python bawaan), penambahan pesan panduan instalasi otomatis saat `python-docx` / `openpyxl` belum terpasang, serta berkas `requirements.txt`.
 - **v1.4.0:** Penambahan `scripts/rapikan_dokumen.py` untuk pembersihan otomatis draf Word (`.docx`) sebelum unggah DAISY (konversi Markdown mentah ke format *italic*/*bold* Word asli, pemangkasan kalimat petunjuk templat & lembar kerja internal tanpa merusak gambar/hyperlink, serta audit urutan penomoran Tabel & Gambar).

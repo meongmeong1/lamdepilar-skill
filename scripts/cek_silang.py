@@ -91,41 +91,51 @@ def read_docx_text(path):
     return "\n".join(parts)
 
 
-def check_lkps_internal_cross(lkps_path):
-    """Pengecekan silang angka internal antar-sheet LKPS (E.1.1 vs L.4, dan A.5.3 neraca)."""
+def check_lkps_internal_cross(lkps_path, jenjang="S1"):
+    """Pengecekan silang angka internal antar-sheet LKPS secara dinamis (E.1.1 vs L.4, dan A.5.3 neraca)."""
     notes = []
     wb = openpyxl.load_workbook(lkps_path, data_only=True)
     present = {s.strip(): s for s in wb.sheetnames}
 
-    # Cek total lulusan TS-2..TS di E.1.1 vs L.4.1
+    # Cek total lulusan TS-2..TS di E.1.1 vs L.4.1 / L.4.2 secara dinamis tanpa batas baris
     lulus_e1 = 0
     if "E.1" in present:
         ws = wb[present["E.1"]]
-        for r in range(8, 13):
-            lbl = str(ws.cell(r, 2).value or "").strip()
+        r_e13 = cek_lkps.find_table_row(ws, "Tabel E.1.3") or (ws.max_row + 1)
+        for r in range(5, r_e13):
+            lbl = str(ws.cell(r, 2).value or ws.cell(r, 3).value or "").strip()
             if lbl in ("TS-2", "TS-1", "TS"):
                 v = cek_lkps.to_num(ws.cell(r, 11).value)
                 if v is not None:
                     lulus_e1 += v
     if "L.4" in present:
         ws = wb[present["L.4"]]
+        r_l42 = cek_lkps.find_table_row(ws, "Tabel L.4.2") or (ws.max_row + 1)
+        rng = range(r_l42, ws.max_row + 1) if jenjang in ("Vokasi", "MTr_DTr") and r_l42 <= ws.max_row else range(4, r_l42)
         lulus_l4 = 0
-        for r in range(8, 11):
-            v = cek_lkps.to_num(ws.cell(r, 3).value)
-            if v is not None:
-                lulus_l4 += v
+        for r in rng:
+            lbl = str(ws.cell(r, 2).value or "").strip()
+            if lbl in ("TS-2", "TS-1", "TS"):
+                v = cek_lkps.to_num(ws.cell(r, 3).value)
+                if v is not None:
+                    lulus_l4 += v
         if lulus_l4 > 0 and abs(lulus_e1 - lulus_l4) > 0:
             notes.append(
                 f"Kontradiksi internal LKPS: total lulusan TS-2..TS di Tabel E.1.1 ({int(lulus_e1)}) "
-                f"berbeda dengan Tabel L.4.1 ({int(lulus_l4)})."
+                f"berbeda dengan Tabel L.4 ({int(lulus_l4)})."
             )
 
-    # Cek neraca A.5.3 (surplus/defisit)
-    if "A.5.3" in present:
-        ws = wb[present["A.5.3"]]
-        selisih_ps = cek_lkps.to_num(ws.cell(11, 11).value)  # Rata-rata PS Realisasi Pemasukan - Pembiayaan
-        if selisih_ps is not None and selisih_ps < 0:
-            notes.append(f"Neraca Keuangan A.5.3 (PS): rata-rata pemasukan dikurangi pembiayaan negatif ({selisih_ps:.2f} juta IDR); jelaskan mitigasi risiko di LED A.4.")
+    # Cek neraca A.5.3 / A.5.3 Terapan secara dinamis
+    neraca_sh = "A.5.3 Terapan" if jenjang in ("Vokasi", "MTr_DTr") and "A.5.3 Terapan" in present else ("A.5.3" if "A.5.3" in present else None)
+    if neraca_sh:
+        ws = wb[present[neraca_sh]]
+        for r in range(1, ws.max_row + 1):
+            uraian = str(ws.cell(r, 3).value or "").strip().lower()
+            if "pemasukan" in uraian and "pembiayaan" in uraian and "ratio" not in uraian and "rasio" not in uraian:
+                selisih_ps = cek_lkps.to_num(ws.cell(r, 11).value)
+                if selisih_ps is not None and selisih_ps < 0:
+                    notes.append(f"Neraca Keuangan {neraca_sh} baris {r} (PS): rata-rata pemasukan dikurangi pembiayaan negatif ({selisih_ps:.2f} juta IDR); jelaskan mitigasi risiko di LED A.4.")
+                break
 
     return notes
 
@@ -180,7 +190,7 @@ def run_cross_audit(led=None, lkps=None, suplemen=None, bidang="arsitektur", jen
         out["bahasa_led"] = cek_bahasa.analyze_language(led)
     if lkps:
         out["lkps"] = cek_lkps.analyze_lkps(lkps, bidang=bidang, jenjang=jenjang)
-        out["silang"].extend(check_lkps_internal_cross(lkps))
+        out["silang"].extend(check_lkps_internal_cross(lkps, jenjang=jenjang))
     if suplemen:
         out["suplemen"] = cek_suplemen.analyze_suplemen(suplemen)
         out["bahasa_suplemen"] = cek_bahasa.analyze_language(suplemen)

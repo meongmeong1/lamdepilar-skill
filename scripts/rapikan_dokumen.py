@@ -258,7 +258,7 @@ def clean_document(in_path, out_path, hapus_internal=True):
         "token_markdown_diformat": md_conversions,
         "isu_penomoran_tabel_gambar": caption_issues,
         "sisa_wajib_isi_manual": len(human_todos),
-        "contoh_wajib_isi_manual": human_todos[:12],
+        "contoh_wajib_isi_manual": human_todos,
     }
 
 

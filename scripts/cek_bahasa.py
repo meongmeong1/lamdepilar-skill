@@ -110,14 +110,14 @@ def analyze_language(path):
                     if w > 38:
                         long_sentences += 1
 
-    # Laporkan temuan bahasa
+    # Laporkan seluruh temuan bahasa secara penuh (tanpa pemotongan daftar)
     if nonstandard_hits:
-        top = [f"{k} ({v}x)" for k, v in sorted(nonstandard_hits.items(), key=lambda x: -x[1])[:8]]
+        top = [f"{k} ({v}x)" for k, v in sorted(nonstandard_hits.items(), key=lambda x: -x[1])]
         perhatian.append(f"Kata tidak baku / kesalahan EYD V ({sum(nonstandard_hits.values())} temuan): " + "; ".join(top) + ".")
 
     total_promo = sum(promo_hits.values())
     if total_promo >= 3:
-        top = [f"'{k}' ({v}x)" for k, v in sorted(promo_hits.items(), key=lambda x: -x[1])[:6]]
+        top = [f"'{k}' ({v}x)" for k, v in sorted(promo_hits.items(), key=lambda x: -x[1])]
         perhatian.append(f"Terdeteksi {total_promo} frasa promotif/klise AI (Buku 6 melarang narasi promosi tanpa data): " + ", ".join(top) + ".")
 
     pct_long = round(100.0 * long_sentences / total_sentences, 1) if total_sentences else 0.0
@@ -141,7 +141,7 @@ def analyze_language(path):
             if surname not in ref_text or year not in ref_text:
                 missing_in_refs.append(f"({author}, {year})")
         if missing_in_refs:
-            salah.append(f"Sitasi APA di teks tidak ditemukan di Daftar Referensi: {', '.join(missing_in_refs[:10])}.")
+            salah.append(f"Sitasi APA di teks tidak ditemukan di Daftar Referensi ({len(missing_in_refs)} sitasi): {', '.join(missing_in_refs)}.")
     elif cites and not ref_paras:
         perhatian.append(f"Terdapat {len(cites)} sitasi gaya APA di teks, tetapi bagian 'Referensi' / 'Daftar Pustaka' tidak terdeteksi.")
 

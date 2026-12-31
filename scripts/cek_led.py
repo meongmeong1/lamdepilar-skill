@@ -172,9 +172,9 @@ def analyze_led(path):
         })
 
     if weak_ppepp:
-        perhatian.append(f"Elemen Bab 3 tanpa penanda analisis PPEPP/evaluasi/akar masalah ({len(weak_ppepp)} elemen): {', '.join(weak_ppepp[:12])}.")
+        perhatian.append(f"Elemen Bab 3 tanpa penanda analisis PPEPP/evaluasi/akar masalah ({len(weak_ppepp)} elemen): {', '.join(weak_ppepp)}.")
     if missing_lkps_in_elem:
-        perhatian.append("Elemen Bab 3 belum mengutip tabel LKPS pasangannya: " + "; ".join(missing_lkps_in_elem[:8]) + ".")
+        perhatian.append(f"Elemen Bab 3 belum mengutip tabel LKPS pasangannya ({len(missing_lkps_in_elem)} elemen): " + "; ".join(missing_lkps_in_elem) + ".")
 
     joined = "\n".join(full_text)
     low_all = joined.lower()

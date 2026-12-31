@@ -85,9 +85,9 @@ def analyze_suplemen(path):
                         unlinked_drive.append(f"Tabel {ti} R{ri}C{ci}: '{t}'")
 
     if draft_hits:
-        salah.append(f"Ditemukan {len(draft_hits)} sisa draf/placeholder internal: " + "; ".join(draft_hits[:6]))
+        salah.append(f"Ditemukan {len(draft_hits)} sisa draf/placeholder internal: " + "; ".join(draft_hits))
     if unlinked_drive:
-        salah.append(f"Ditemukan {len(unlinked_drive)} sel teks tautan tanpa hyperlink aktif (mis. {unlinked_drive[0]}).")
+        salah.append(f"Ditemukan {len(unlinked_drive)} sel teks tautan tanpa hyperlink aktif: " + "; ".join(unlinked_drive))
     if markdown_hits > 0:
         perhatian.append(f"Ditemukan {markdown_hits} paragraf dengan sisa sintaks Markdown mentah (`backtick` atau *bintang*).")
 

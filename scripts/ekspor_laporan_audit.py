@@ -167,18 +167,18 @@ def export_docx(data, out_path, prodi="Program Studi"):
             [(r["elemen"], r["bobot"], r["skor"], r["nilai"]) for r in data["simulasi_buku4"]["rincian"]],
         )
 
-    # 9. Matriks Rencana Tindak Lanjut (RTL) Prioritas untuk RTM
+    # 9. Matriks Rencana Tindak Lanjut (RTL) Prioritas untuk RTM (memuat SELURUH temuan tanpa pemotongan)
     add_heading(doc, "9. Matriks Rencana Tindak Lanjut (RTL) Prioritas — Siap RTM", level=1)
     rtl_rows = []
-    for bagian, lbl in [("led", "LED"), ("lkps", "LKPS"), ("suplemen", "Suplemen")]:
+    for bagian, lbl in [("led", "LED"), ("lkps", "LKPS"), ("suplemen", "Suplemen"), ("bahasa_led", "Bahasa LED"), ("bahasa_suplemen", "Bahasa Suplemen")]:
         if bagian in data:
-            for s in data[bagian]["salah"][:6]:
+            for s in data[bagian]["salah"]:
                 rtl_rows.append(("P0 — Blocker DAISY", lbl, s, "[Isi PJ]", "[Isi Target]"))
-    for item in data.get("silang", [])[:5]:
+    for item in data.get("silang", []):
         rtl_rows.append(("P1 — Cek Silang", "LED↔LKPS", item, "[Isi PJ]", "[Isi Target]"))
-    for bagian, lbl in [("led", "LED"), ("lkps", "LKPS"), ("suplemen", "Suplemen")]:
+    for bagian, lbl in [("led", "LED"), ("lkps", "LKPS"), ("suplemen", "Suplemen"), ("bahasa_led", "Bahasa LED"), ("bahasa_suplemen", "Bahasa Suplemen")]:
         if bagian in data:
-            for p in data[bagian]["perhatian"][:4]:
+            for p in data[bagian]["perhatian"]:
                 rtl_rows.append(("P2 — Penguatan", lbl, p, "[Isi PJ]", "[Isi Target]"))
     add_table(
         doc,

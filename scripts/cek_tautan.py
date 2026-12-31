@@ -42,7 +42,7 @@ def extract_docx_links(path):
         if PLACEHOLDER_LINK_RE.search(txt):
             hls = elem.findall(".//{http://schemas.openxmlformats.org/wordprocessingml/2006/main}hyperlink")
             if not hls and not URL_RE.search(txt):
-                placeholders.append({"sumber": loc, "teks": txt[:80]})
+                placeholders.append({"sumber": loc, "teks": txt})
 
     for i, p in enumerate(doc.paragraphs, 1):
         scan_element(p._p, f"Paragraf {i}")
@@ -60,8 +60,8 @@ def extract_xlsx_links(path):
     placeholders = []
     for sname in wb.sheetnames:
         ws = wb[sname]
-        for r in range(1, min(ws.max_row + 1, 300)):
-            for c in range(1, min(ws.max_column + 1, 35)):
+        for r in range(1, ws.max_row + 1):
+            for c in range(1, ws.max_column + 1):
                 cell = ws.cell(r, c)
                 loc = f"{sname}!{openpyxl.utils.get_column_letter(c)}{r}"
                 if cell.hyperlink and cell.hyperlink.target:
@@ -71,7 +71,7 @@ def extract_xlsx_links(path):
                     for m in URL_RE.finditer(txt):
                         found.append({"sumber": loc, "url": m.group(0).rstrip(".,;"), "jenis": "teks_url"})
                     if PLACEHOLDER_LINK_RE.search(txt) and not (cell.hyperlink and cell.hyperlink.target) and not URL_RE.search(txt):
-                        placeholders.append({"sumber": loc, "teks": txt[:80]})
+                        placeholders.append({"sumber": loc, "teks": txt})
     return found, placeholders
 
 
@@ -119,7 +119,7 @@ def analyze_links(paths, cek_http=False):
         "total_tautan_ditemukan": len(all_links),
         "total_url_unik": len(unique_urls),
         "total_placeholder_tanpa_link": len(all_placeholders),
-        "contoh_placeholder": all_placeholders[:20],
+        "contoh_placeholder": all_placeholders,
         "url_unik": unique_urls,
         "hasil_http": http_results,
     }
@@ -142,8 +142,8 @@ def main():
     print(f"  - URL unik                     : {res['total_url_unik']}")
     print(f"  - Teks placeholder tanpa link  : {res['total_placeholder_tanpa_link']}")
     if res["contoh_placeholder"]:
-        print("\nContoh placeholder tanpa hyperlink:")
-        for ph in res["contoh_placeholder"][:10]:
+        print(f"\nDaftar seluruh placeholder tanpa hyperlink ({len(res['contoh_placeholder'])} titik):")
+        for ph in res["contoh_placeholder"]:
             print(f"  [SALAH] {ph['berkas']} ({ph['sumber']}): '{ph['teks']}'")
     if res["hasil_http"]:
         print("\nHasil verifikasi HTTP:")
