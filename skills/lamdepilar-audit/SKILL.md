@@ -51,4 +51,4 @@ Evaluasi dokumen secara objektif dan kritis layaknya tim asesor LAMDEPILAR:
 3. **Kritik Substansi Bergaya Asesor** (apa yang pasti akan ditanyakan/dicecar saat Asesmen Lapangan).
 4. **Rencana Perbaikan Prioritas** (tindakan konkret, bukti yang perlu disiapkan, dan estimasi dampak skor).
 
-Tegaskan di akhir laporan bahwa hasil simulasi adalah *self-assessment* internal untuk persiapan, bukan penetapan resmi LAMDEPILAR.
+Tegaskan secara formal di akhir laporan bahwa perangkat ini merupakan **instrumen bantu audit internal dan supervisi mandiri (*self-supervision*)** yang tidak menggantikan peran, pertimbangan akademik, verifikasi faktual, serta tanggung jawab profesional sumber daya manusia dalam menyusun dan mengesahkan dokumen akreditasi, serta bukan penetapan resmi LAMDEPILAR.

@@ -121,5 +121,10 @@ Plugin ini dapat menerima langsung luaran `hasil.json` dari plugin [Perangkat OB
 - **v1.1.0:** Penambahan `cek_tautan.py` (cek hyperlink & HTTP/akses Google Drive), `references/rubrik-elemen.md` (rubrik 30 elemen Lampiran 1 Buku 4), `cek_silang.py` v2 (validasi angka lintas dokumen & internal LKPS), `ekspor_laporan_audit.py` (ekspor laporan Word siap RTM), dan `contoh/skor-contoh.json`.
 - **v1.0.0:** Rilis awal 4 skill (`lamdepilar-led`, `lamdepilar-lkps`, `lamdepilar-suplemen`, `lamdepilar-audit`), 5 referensi Buku 1–6, dan dukungan lintas platform Antigravity, Claude, Codex, serta ChatGPT.
 
-## Batas Kewenangan & Lisensi
-Hasil simulasi skor dan audit merupakan *self-assessment* internal untuk persiapan akreditasi, bukan penetapan resmi LAMDEPILAR. Dirilis di bawah lisensi [MIT](LICENSE).
+## Batas Kewenangan & Pernyataan Penyangkalan (*Disclaimer*)
+
+> [!IMPORTANT]
+> Perangkat lunak dan kumpulan *skill* ini dirancang semata-mata sebagai **instrumen bantu audit internal dan supervisi mandiri (*self-supervision*)** bagi Unit Pengelola Program Studi (UPPS) serta Tim Penyusun Akreditasi. Seluruh hasil pemeriksaan, telaah kritis, rekomendasi perbaikan, maupun simulasi skor yang dihasilkan bersifat indikatif dan **tidak menggantikan peran, pertimbangan akademik, verifikasi faktual, serta tanggung jawab profesional sumber daya manusia** (pimpinan UPPS, pengelola program studi, dosen, tenaga kependidikan, dan unit penjaminan mutu) dalam menyusun, memvalidasi, serta mengesahkan dokumen akreditasi. Penilaian akhir dan penetapan status akreditasi sepenuhnya merupakan kewenangan resmi **Lembaga Akreditasi Mandiri Desain Perencanaan Lingkungan Arsitektur (LAMDEPILAR)**.
+
+## Lisensi
+Dirilis di bawah lisensi [MIT](LICENSE).

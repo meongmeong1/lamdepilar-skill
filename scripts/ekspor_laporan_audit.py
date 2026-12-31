@@ -41,8 +41,12 @@ def export_docx(data, out_path, prodi="Program Studi"):
         f"Rumpun: {data.get('bidang', '-').title()} | Tanggal Audit: {datetime.date.today().isoformat()}"
     )
     doc.add_paragraph(
-        "Catatan Kewenangan: Laporan ini adalah evaluasi kesiapan internal (self-assessment) berbasis "
-        "Peraturan LAMDEPILAR No. 10 Tahun 2026 (Buku 1–6), bukan penetapan resmi LAMDEPILAR."
+        "Pernyataan Penyangkalan (Disclaimer): Perangkat ini merupakan instrumen bantu audit internal dan "
+        "supervisi mandiri (self-supervision) bagi UPPS serta Tim Penyusun Akreditasi, dan tidak menggantikan "
+        "peran, pertimbangan akademik, verifikasi faktual, maupun tanggung jawab profesional sumber daya manusia "
+        "dalam menyusun serta mengesahkan dokumen akreditasi. Seluruh hasil simulasi bersifat indikatif berbasis "
+        "Peraturan LAMDEPILAR No. 10 Tahun 2026 (IAPS DEPILAR 1.0), sedangkan penetapan status akreditasi "
+        "sepenuhnya merupakan kewenangan resmi LAMDEPILAR."
     )
 
     # 1. Ringkasan Eksekutif
