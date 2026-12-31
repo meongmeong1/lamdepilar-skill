@@ -5,7 +5,12 @@ dan konsistensi sitasi APA pada dokumen LED / Suplemen LAMDEPILAR (.docx) — v1
 import argparse
 import json
 import re
-import docx
+import sys
+
+try:
+    import docx
+except ModuleNotFoundError:
+    sys.exit(f"Pustaka 'python-docx' belum terpasang pada Python aktif. Jalankan:\n  {sys.executable} -m pip install python-docx openpyxl")
 
 # Kata tidak baku umum di dokumen akreditasi Indonesia -> bentuk baku
 NONSTANDARD_WORDS = {
@@ -86,7 +91,7 @@ def analyze_language(path):
         for pat, fix in NONSTANDARD_WORDS.items():
             cnt = len(re.findall(pat, low))
             if cnt:
-                key = f"{pat.replace(r'\\b', '')} -> {fix}"
+                key = pat.replace(r"\b", "") + f" -> {fix}"
                 nonstandard_hits[key] = nonstandard_hits.get(key, 0) + cnt
 
         # Cek frasa promotif / klise AI

@@ -12,6 +12,7 @@ description: >-
 Baca `../../references/panduan-suplemen.md` dan `../../references/gaya-bahasa-led.md` sebelum menyusun atau mengkritisi dokumen Suplemen.
 
 ## 0. Jalankan Audit Otomatis Suplemen
+Bila `python-docx` belum terpasang pada `python3` aktif, pasang lebih dulu dengan `python3 -m pip install python-docx openpyxl`.
 Jika pengguna memberikan berkas `.docx` (atau tautan Google Docs yang diekspor ke `.docx`), jalankan terlebih dahulu (ganti `<PLUGIN_DIR>` dengan direktori induk plugin ini, dua tingkat di atas `SKILL.md` ini, atau `${CLAUDE_SKILL_DIR}/../..` di Claude):
 ```bash
 python3 "<PLUGIN_DIR>/scripts/cek_suplemen.py" "<path_suplemen.docx>"

@@ -12,6 +12,7 @@ description: >-
 Gunakan referensi resmi di `../../references/panduan-led-dan-lkps.md`, `../../references/kriteria-dan-bobot.md`, dan `../../references/gaya-bahasa-led.md` sebelum menyusun atau mengkritisi LED.
 
 ## 1. Periksa Struktur, Isi & Tata Bahasa Draf Awal
+Bila `python-docx` atau `openpyxl` belum terpasang pada `python3` aktif, pasang lebih dulu dengan `python3 -m pip install python-docx openpyxl`.
 Jika pengguna sudah memiliki berkas `.docx` LED, jalankan pemeriksaan otomatis terlebih dahulu (ganti `<PLUGIN_DIR>` dengan direktori induk plugin ini, dua tingkat di atas `SKILL.md` ini, atau `${CLAUDE_SKILL_DIR}/../..` di Claude):
 ```bash
 python3 "<PLUGIN_DIR>/scripts/cek_led.py" "<path_led.docx>"

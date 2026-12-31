@@ -3,8 +3,13 @@
 import argparse
 import datetime
 import json
-import docx
-from docx.shared import Pt, RGBColor
+import sys
+
+try:
+    import docx
+    from docx.shared import Pt, RGBColor
+except ModuleNotFoundError:
+    sys.exit(f"Pustaka 'python-docx' belum terpasang pada Python aktif. Jalankan:\n  {sys.executable} -m pip install python-docx openpyxl")
 
 
 def add_heading(doc, text, level=1):

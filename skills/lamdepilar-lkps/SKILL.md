@@ -12,6 +12,7 @@ description: >-
 Baca `../../references/panduan-led-dan-lkps.md` dan `../../references/syarat-unggul-dan-status.md` saat menelaah indikator kuantitatif LKPS.
 
 ## 1. Jalankan Audit Otomatis LKPS
+Bila `openpyxl` belum terpasang pada `python3` aktif, pasang lebih dulu dengan `python3 -m pip install python-docx openpyxl`.
 Setiap kali pengguna memberikan berkas `.xlsx` LKPS, jalankan (ganti `<PLUGIN_DIR>` dengan direktori induk plugin ini, dua tingkat di atas `SKILL.md` ini, atau `${CLAUDE_SKILL_DIR}/../..` di Claude):
 ```bash
 python3 "<PLUGIN_DIR>/scripts/cek_lkps.py" "<path_lkps.xlsx>" --jenjang <S1|S2|S3|Vokasi|MTr_DTr|Profesi> --bidang <arsitektur|desain|perencanaan|lingkungan>

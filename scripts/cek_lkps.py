@@ -16,7 +16,12 @@ Memeriksa sesuai Buku 2, Buku 4 (Tabel 5 & 6), dan Templat LKPS 1.0:
 import argparse
 import json
 import re
-import openpyxl
+import sys
+
+try:
+    import openpyxl
+except ModuleNotFoundError:
+    sys.exit(f"Pustaka 'openpyxl' belum terpasang pada Python aktif. Jalankan:\n  {sys.executable} -m pip install python-docx openpyxl")
 
 EXPECTED_SHEETS = [
     "Cover", "Daftar Isi", "D.1", "E.1", "E.2", "E.3", "E.4",

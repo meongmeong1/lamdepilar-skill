@@ -1,4 +1,4 @@
-# Plugin Akreditasi LAMDEPILAR (IAPS DEPILAR 1.0) — v1.4.0
+# Plugin Akreditasi LAMDEPILAR (IAPS DEPILAR 1.0) — v1.4.1
 
 Plugin & kumpulan skill AI lintas platform (**Google Antigravity, Claude, OpenAI Codex, dan ChatGPT**) untuk menyusun, memeriksa silang, mengkritisi, dan mengaudit kesiapan dokumen akreditasi Program Studi rumpun **Desain, Perencanaan, Lingkungan, dan Arsitektur** berdasarkan **Peraturan LAMDEPILAR No. 10 Tahun 2026 (Buku 1–6)** serta templat resmi LED 1.0 dan LKPS 1.0.
 
@@ -68,7 +68,7 @@ Salin folder `skills/*` ke `~/.agents/skills/` atau `~/.codex/skills/`.
 ---
 
 ## Menjalankan Skrip di Komputer Lokal
-Memerlukan Python 3.9+ dengan `python-docx` dan `openpyxl` (`pip install python-docx openpyxl`):
+Memerlukan Python 3.9+ (kompatibel penuh dengan Python 3.9, 3.10, 3.11, 3.12, dan 3.13) dengan `python-docx` dan `openpyxl` (`python3 -m pip install -r requirements.txt`):
 
 ```bash
 # Audit per dokumen & tata bahasa EYD V / sitasi APA
@@ -115,6 +115,7 @@ python3 scripts/rapikan_dokumen.py Suplemen.docx --keluar Suplemen-Siap-DAISY.do
 Plugin ini dapat menerima langsung luaran `hasil.json` dari plugin [Perangkat OBE](https://github.com/bsnegara/perangkat-OBE) (`evaluasi-cpl`) melalui opsi `--obe-hasil` pada `cek_silang.py` untuk menyuplai bukti pengukuran CPL pada **LED Bab 4.1**, **LKPS `E.4`**, dan **Suplemen E.4–E.5**.
 
 ## Riwayat Versi
+- **v1.4.1:** Perbaikan kompatibilitas sintaks f-string PEP 701 pada `cek_bahasa.py` untuk **Python 3.9–3.11** (agar berjalan mulus di lingkungan Claude Code / macOS Python bawaan), penambahan pesan panduan instalasi otomatis saat `python-docx` / `openpyxl` belum terpasang, serta berkas `requirements.txt`.
 - **v1.4.0:** Penambahan `scripts/rapikan_dokumen.py` untuk pembersihan otomatis draf Word (`.docx`) sebelum unggah DAISY (konversi Markdown mentah ke format *italic*/*bold* Word asli, pemangkasan kalimat petunjuk templat & lembar kerja internal tanpa merusak gambar/hyperlink, serta audit urutan penomoran Tabel & Gambar).
 - **v1.3.0:** Penambahan audit isi & tata bahasa (`cek_bahasa.py` + `references/gaya-bahasa-led.md`): deteksi kata tidak baku EYD V & salah spasi `di-`, frasa promotif/klise AI tanpa data, kalimat > 38 kata, kontekstualisasi rumpun DEPILAR, dan cek silang sitasi APA teks vs Daftar Referensi, terintegrasi otomatis ke `cek_silang.py` dan laporan RTM.
 - **v1.2.0:** Audit jauh lebih detail sesuai Buku 2–6: `cek_lkps.py` kini mengecek ambang Syarat Kunci Unggul P.1 per jenjang (Diploma/S1/S2/S3/Profesi), metrik E.1.3 (keketatan, afirmasi, keberhasilan TS-4), dan waktu tunggu L.4; `cek_led.py` kini mengaudit per elemen (PPEPP & rujukan tabel LKPS pasangan per elemen + sub-topik wajib Bab 4.1/4.2); `ekspor_laporan_audit.py` diperluas menjadi 9 bab lengkap (Matriks 4 Syarat Kunci Unggul, tabel audit 37 bagian LED, tabel tautan, dan Matriks RTL Prioritas P0/P1/P2 siap RTM).

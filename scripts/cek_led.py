@@ -10,7 +10,12 @@ Memeriksa sesuai Buku 2, Buku 6, dan Templat LED 1.0:
 import argparse
 import json
 import re
-import docx
+import sys
+
+try:
+    import docx
+except ModuleNotFoundError:
+    sys.exit(f"Pustaka 'python-docx' belum terpasang pada Python aktif. Jalankan:\n  {sys.executable} -m pip install python-docx openpyxl")
 
 REQUIRED_SECTIONS = [
     ("1.1", "Dasar Penyusunan", 500),

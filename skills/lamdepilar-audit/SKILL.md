@@ -12,6 +12,7 @@ description: >-
 Baca `../../references/kriteria-dan-bobot.md`, `../../references/syarat-unggul-dan-status.md`, `../../references/rubrik-elemen.md`, `../../references/prosedur-akreditasi.md`, dan `../../references/gaya-bahasa-led.md` sebelum memulai audit.
 
 ## 1. Jalankan Pengecekan Silang Otomatis
+Bila `python-docx` atau `openpyxl` belum terpasang pada `python3` aktif, pasang lebih dulu dengan `python3 -m pip install python-docx openpyxl`.
 Jika berkas LED (`.docx`), LKPS (`.xlsx`), Suplemen (`.docx`), atau `hasil.json` (dari `evaluasi-cpl`) tersedia, jalankan (ganti `<PLUGIN_DIR>` dengan direktori induk plugin ini, dua tingkat di atas `SKILL.md` ini, atau `${CLAUDE_SKILL_DIR}/../..` di Claude):
 ```bash
 python3 "<PLUGIN_DIR>/scripts/cek_silang.py" \

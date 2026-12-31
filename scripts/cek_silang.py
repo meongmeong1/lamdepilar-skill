@@ -7,8 +7,12 @@ import json
 import os
 import re
 import sys
-import docx
-import openpyxl
+
+try:
+    import docx
+    import openpyxl
+except ModuleNotFoundError:
+    sys.exit(f"Pustaka 'python-docx' / 'openpyxl' belum terpasang pada Python aktif. Jalankan:\n  {sys.executable} -m pip install python-docx openpyxl")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cek_bahasa

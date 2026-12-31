@@ -11,7 +11,12 @@ Memeriksa:
 import argparse
 import json
 import re
-import docx
+import sys
+
+try:
+    import docx
+except ModuleNotFoundError:
+    sys.exit(f"Pustaka 'python-docx' belum terpasang pada Python aktif. Jalankan:\n  {sys.executable} -m pip install python-docx openpyxl")
 
 DRAFT_PATTERNS = [
     (r"\[diskusi[^\]]*\]", "catatan diskusi internal"),
